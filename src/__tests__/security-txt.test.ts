@@ -35,9 +35,9 @@ describe('security.txt', () => {
     expect(daysLeft).toBeLessThanOrEqual(366);
   });
 
-  it('is canonical at word2md.com', () => {
+  it('is canonical at w2m.ivan.place', () => {
     expect(field('Canonical')).toEqual([
-      'https://word2md.com/.well-known/security.txt',
+      'https://w2m.ivan.place/.well-known/security.txt',
     ]);
   });
 });

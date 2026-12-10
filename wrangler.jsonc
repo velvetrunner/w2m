@@ -34,6 +34,10 @@
   // console.error() calls into Issues in the dashboard. Set here because a
   // dashboard-only toggle is turned off by the next deploy.
   // https://developers.cloudflare.com/workers/observability/issues/
+  // `wrangler preview` (the deploy command for non-main branches in Workers
+  // Builds) refuses to run without a `previews` block, even an empty one.
+  // https://developers.cloudflare.com/workers/previews/configuration/#wrangler-configuration-file
+  "previews": {},
   "observability": {
     "issues": { "enabled": true },
   },
