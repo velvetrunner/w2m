@@ -1,0 +1,68 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+build/
+
+# Coverage
+coverage
+
+# Build output
+build/
+dist/
+
+# Astro generated types/cache
+.astro/
+
+# VS Code
+.vscode
+!.vscode/tasks.js
+
+# JetBrains IDEs
+.idea/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Misc
+.DS_Store
+
+# Playwright test results
+test-results/
+playwright-report/
+# Cloudflare Wrangler / Pages local dev artifacts, and the bundle `wrangler deploy`
+# writes before uploading
+.wrangler/
+.cloudflare/
+
+# Local output of the gen:* scripts (raw model responses, judgments). Kept for
+# offline re-processing, never committed; the eval specs live in
+# scripts/eval-specs/.
+scripts/.gen-cache/
+
+# Impeccable design-skill per-user settings (shared design context is committed)
+.impeccable/config.local.json
+.impeccable/live/
+
+# Impeccable per-user settings and generated state (critique snapshots are a local archive)
+.impeccable/hook.cache.json
+.impeccable/critique/
+
+# Impeccable skill files mirrored into the repo by its installer; the Claude Code plugin is the source of truth
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
+.github/skills/impeccable/
+.github/agents/impeccable-*.md
+.github/hooks/impeccable.json
+server.json
+
+# MCP Bundle built by `npm run pack:mcpb` (scripts/pack-mcpb.mjs)
+*.mcpb

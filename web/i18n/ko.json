@@ -1,0 +1,167 @@
+{
+  "eyebrow": "무료 · 오픈 소스 · 100% 브라우저에서 실행",
+  "tagline": "Word (.docx) 파일을 깔끔한 Markdown으로 변환하세요 — 전부 브라우저에서 처리됩니다. 파일은 절대 업로드되지 않습니다.",
+  "trustBadge": "2014년부터 문서 변환",
+  "flowFromAlt": "Word 문서",
+  "flowToAlt": "Markdown 파일",
+  "dropzoneTitle": ".docx 파일을 여기에 놓으세요",
+  "dropzoneTitleTouch": ".docx 파일 선택",
+  "dropzoneBrowsePrefix": "또는 ",
+  "dropzoneBrowseLink": "클릭해 파일을 선택하세요",
+  "dropzoneNote": "최대 20 MB · 이 기기에서 변환되며 업로드되지 않습니다",
+  "googleDocHint": "Google Docs인가요? File → Download → Microsoft Word (.docx)",
+  "convertSectionAria": "문서 변환",
+  "convertedLabel": "변환됨",
+  "copyButton": "Markdown 복사",
+  "copyConfluenceButton": "위키 마크업 복사",
+  "copiedButton": "복사됨!",
+  "downloadButton": ".md 다운로드",
+  "downloadTxtButton": ".txt 다운로드",
+  "downloadedButton": "다운로드됨",
+  "downloadZipButton": ".zip 다운로드",
+  "downloadAllButton": "모두 다운로드 (.zip)",
+  "downloadedZipButton": "다운로드됨",
+  "convertAnother": "다른 파일 변환하기",
+  "imagesNote": "이미지는 이 Markdown에 직접 포함되어 있습니다. .zip에는 이미지가 별도 파일로 들어 있습니다.",
+  "confluenceToggle": "Confluence 위키 마크업",
+  "confluenceHint": "Confluence에서 Insert → Markup → Confluence wiki로 붙여 넣으세요.",
+  "confluenceImagesNote": "이미지는 파일 이름으로 연결됩니다. .zip의 파일을 Confluence 페이지에 첨부하세요.",
+  "warnings": {
+    "encrypted": "이 문서는 암호화된 것으로 보여 일부 내용이 누락될 수 있습니다.",
+    "sensitivity": "이 문서에는 민감도 레이블({label})이 있습니다. 변환하고 공유해도 되는지 확인하세요.",
+    "confidentiality": "이 문서는 기밀로 표시되어 있습니다({label}). 변환해도 되는지 확인하세요.",
+    "protected": "이 문서에는 편집 제한이 있어 일부 내용이 제대로 변환되지 않을 수 있습니다.",
+    "contentLoss": "수식이나 지원되지 않는 개체 등 일부 내용은 변환할 수 없어 제외되었습니다.",
+    "contentLossItems": "일부 내용은 변환할 수 없어 제외되었습니다: {items}.",
+    "contentKinds": {
+      "equations": "수식",
+      "images": "이미지",
+      "symbols": "특수 기호",
+      "objects": "포함된 개체",
+      "comments": "메모",
+      "headersFooters": "머리글 및 바닥글",
+      "textBoxes": "텍스트 상자",
+      "other": "기타 요소"
+    },
+    "technical": "기술 세부 정보"
+  },
+  "panelMarkdown": "Markdown",
+  "panelConfluence": "Confluence 위키",
+  "panelPreview": "미리보기",
+  "steps": [
+    {
+      "t": "놓기",
+      "d": ".docx 파일을 끌어다 놓거나 클릭해서 선택하세요."
+    },
+    {
+      "t": "변환",
+      "d": "브라우저에서 바로 변환됩니다 — 서버도 없고, 기다릴 필요도 없습니다."
+    },
+    {
+      "t": "복사 또는 저장",
+      "d": "Markdown을 복사하거나, .md 파일을 다운로드하거나, 이미지가 포함된 .zip을 받으세요."
+    }
+  ],
+  "conversionHeading": "변환되는 항목",
+  "conversionColElement": "Word 요소",
+  "conversionColOutput": "Markdown 출력",
+  "conversionRows": [
+    "제목",
+    "굵게 & 기울임꼴",
+    "번호 매기기 목록 & 중첩 목록",
+    "표",
+    "링크",
+    "코드",
+    "이미지",
+    "취소선",
+    "위 첨자 & 아래 첨자",
+    "각주"
+  ],
+  "cliHeading": "명령줄을 선호하시나요?",
+  "cliBody": "Word to Markdown은 무료 오픈 소스입니다. 스크립트 또는 일괄 변환을 위해 명령줄 도구로 실행할 수 있습니다 — 같은 변환기이며, 브라우저는 필요 없습니다.",
+  "cliCta": "CLI 받기",
+  "reverseHeading": "반대로 변환하고 싶으신가요?",
+  "reverseBody": "Markdown을 서식이 적용된 Word 문서로 바꾸려면 md2word.app을 사용하세요. 같은 제작자, 같은 약속: 모든 작업이 브라우저에서 이루어집니다.",
+  "reverseCta": "Markdown을 Word로 변환",
+  "faqHeading": "자주 묻는 질문",
+  "faqs": [
+    {
+      "q": "Word 문서를 Markdown으로 어떻게 변환하나요?",
+      "a": ".docx 파일을 페이지에 끌어다 놓으세요(또는 클릭해서 찾아보세요). Word to Markdown이 브라우저에서 변환하고 즉시 Markdown을 보여줍니다 — 복사하거나 .md 파일로 다운로드할 수 있습니다."
+    },
+    {
+      "q": "Word to Markdown은 무료인가요?",
+      "a": "네. 완전히 무료인 오픈 소스입니다. 가입도, 광고도 없고, 변환할 수 있는 문서 수에도 제한이 없습니다."
+    },
+    {
+      "q": "문서가 서버에 업로드되나요?",
+      "a": "아니요. 변환은 JavaScript를 사용해 전적으로 브라우저에서 이루어집니다. 파일은 기기를 떠나지 않으며 업로드, 저장, 기록되지 않습니다."
+    },
+    {
+      "q": "Google Doc을 Markdown으로 어떻게 변환하나요?",
+      "a": "Google Docs에서 File → Download → Microsoft Word (.docx)를 선택한 다음, 그 .docx를 Word to Markdown에 끌어다 놓으세요."
+    },
+    {
+      "q": ".doc 파일도 Markdown으로 변환할 수 있나요?",
+      "a": "Word to Markdown은 최신 .docx 파일을 읽습니다. 오래된 .doc 파일이 있다면 Word에서 열고 .docx로 저장한 뒤(File → Save As → Word Document .docx), 그 .docx를 끌어다 놓으세요."
+    },
+    {
+      "q": "어떤 서식이 유지되나요?",
+      "a": "제목, 굵게, 기울임꼴, 취소선 텍스트, 위 첨자와 아래 첨자, 번호 매기기 및 중첩 목록, 표, 링크, 코드, 이미지가 깔끔한 GitHub-flavored Markdown으로 변환됩니다."
+    },
+    {
+      "q": "Pandoc과는 어떻게 다른가요?",
+      "a": "Pandoc은 강력한 명령줄 변환기이지만 먼저 설치하고 설정해야 합니다. Word to Markdown은 설치 없이 브라우저에서 즉시 실행됩니다 — .docx만 끌어다 놓으면 됩니다. 스크립트 또는 일괄 작업용 명령줄 버전도 제공됩니다."
+    },
+    {
+      "q": "이걸 ChatGPT, Claude 또는 다른 AI 도구용 문서 준비에 사용할 수 있나요?",
+      "a": "네. Markdown은 대규모 언어 모델과 RAG 파이프라인에 적합한 깔끔하고 토큰 효율적인 형식입니다. Word 문서를 먼저 Markdown으로 변환하면 AI 도구가 .docx 바이너리 서식의 잡음 없이 제목, 목록, 표처럼 구조화된 텍스트를 더 잘 활용할 수 있습니다."
+    }
+  ],
+  "footer": {
+    "feedback": "피드백",
+    "source": "소스",
+    "donate": "후원",
+    "terms": "이용약관",
+    "privacy": "개인정보 처리방침",
+    "languagesLabel": "언어",
+    "linksLabel": "사이트 링크"
+  },
+  "footerTagline": "브라우저에서 변환 · 업로드 없음",
+  "homeAria": "Word to Markdown — 홈",
+  "metaTitle": "Word to Markdown — 무료 .docx → .md 변환기",
+  "metaDescription": "Word (.docx)와 Google Docs를 깔끔한 GitHub-flavored Markdown으로 바꿔주는 무료 오픈 소스 변환기입니다 — 전부 브라우저에서 처리됩니다. 아무것도 업로드되지 않습니다.",
+  "schemaDescription": "Word (.docx)와 Google Docs를 깔끔한 GitHub-flavored Markdown으로 변환하는 무료 오픈 소스 도구로, 모든 작업이 브라우저에서 이루어집니다.",
+  "schemaFeatureList": [
+    "Word (.docx)를 Markdown으로 변환",
+    "Google Docs를 Markdown으로 변환",
+    "GitHub-flavored Markdown 출력",
+    "100% 클라이언트 측 처리 — 업로드 없음",
+    "이미지를 파일로 추출"
+  ],
+  "errorGeneric": "문서를 변환하는 중 예상치 못한 오류가 발생했습니다. 다시 시도해 주세요.",
+  "docFileError": "이 도구는 오래된 .doc 파일이 아니라 최신 .docx 파일을 읽습니다. Word에서 문서를 열고 File → Save As → Word Document (.docx)를 선택한 다음, .docx를 여기에 놓으세요.",
+  "documentTooLargeError": "이 문서는 너무 커서 변환할 수 없습니다. 압축을 풀면 200MB를 넘습니다. 실제 문서라면 더 작은 문서로 나누어 보세요.",
+  "fileTooLargeError": "이 파일은 브라우저에서 변환하기에 너무 큽니다. 20MB보다 작은 .docx 파일을 사용해 주세요.",
+  "invalidFileError": "이 파일을 Word 문서로 읽을 수 없습니다. 파일이 손상되었거나 .docx 파일이 아닐 수 있습니다. Word에서 연 다음 .docx로 다시 저장해 보세요.",
+  "notWordFileError": "Word 문서가 아니어서 변환할 수 없습니다. 대신 .docx 파일을 선택하세요.",
+  "protectedFileError": "이 문서는 암호로 보호되어 있거나 오래된 .doc 파일입니다. Word에서 암호를 제거하거나 .docx로 저장한 다음 다시 시도하세요.",
+  "copyFailed": "자동으로 복사하지 못했습니다. Markdown을 선택하고 Ctrl+C(Mac에서는 ⌘C)로 복사하세요.",
+  "batchProgress": "{total}개 중 {current}번째 변환 중…",
+  "batchListLabel": "변환한 파일",
+  "batchHasWarnings": "경고",
+  "batchSomeFailed": "일부 파일을 변환하지 못했습니다. 목록에서 이유를 확인하세요.",
+  "tooManyFiles": "처음 {max}개 파일만 변환했습니다. 나머지는 다음에 다시 추가하세요.",
+  "conversionAnnouncement": "변환 완료. Markdown이 준비되었습니다.",
+  "convertingStatus": "변환 중…",
+  "dismiss": "닫기",
+  "suggestLanguage": "한국어로도 이용할 수 있습니다",
+  "promo": {
+    "label": "제작자 소개",
+    "body": "이 무료 도구는 제가 만들었고, 오픈하게 일하는 방식에 관한 책도 썼습니다. <strong>Open &amp; Async</strong>는 GitHub에서 10년 넘게 원격 우선으로 일하며 얻은 교훈을 담은, 원격 및 분산 팀을 위한 플레이북입니다.",
+    "cta": "지금 구매",
+    "coverAlt": "Open & Async 책 표지",
+    "resultsLead": "좋아요 — Word에서 벗어나 열린 방식으로 나온 문서가 또 하나 늘었네요. 저는 이런 방식으로 일하는 플레이북을 썼습니다:",
+    "resultsCta": "Open & Async 보기"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "eyebrow": "Kostenlos · Open Source · 100% im Browser",
+  "tagline": "Wandeln Sie Word-Dateien (.docx) in sauberes Markdown um — komplett in Ihrem Browser. Ihre Dateien werden nie hochgeladen.",
+  "trustBadge": "Konvertiert Dokumente seit 2014",
+  "flowFromAlt": "Word-Dokument",
+  "flowToAlt": "Markdown-Datei",
+  "dropzoneTitle": "Legen Sie Ihre .docx hier ab",
+  "dropzoneTitleTouch": "Wählen Sie eine .docx-Datei",
+  "dropzoneBrowsePrefix": "oder ",
+  "dropzoneBrowseLink": "klicken Sie, um eine Datei zu wählen",
+  "dropzoneNote": "Bis 20 MB · Wird auf diesem Gerät konvertiert, nie hochgeladen",
+  "googleDocHint": "Google Doc? Datei → Herunterladen → Microsoft Word (.docx)",
+  "convertSectionAria": "Dokument umwandeln",
+  "convertedLabel": "Umgewandelt",
+  "copyButton": "Markdown kopieren",
+  "copyConfluenceButton": "Wiki-Markup kopieren",
+  "copiedButton": "Kopiert!",
+  "downloadButton": ".md herunterladen",
+  "downloadTxtButton": ".txt herunterladen",
+  "downloadedButton": "Heruntergeladen",
+  "downloadZipButton": ".zip herunterladen",
+  "downloadAllButton": "Alle herunterladen (.zip)",
+  "downloadedZipButton": "Heruntergeladen",
+  "convertAnother": "Weitere Datei konvertieren",
+  "imagesNote": "Bilder sind direkt in dieses Markdown eingebettet. Die .zip-Datei enthält sie als separate Dateien.",
+  "confluenceToggle": "Confluence-Wiki-Markup",
+  "confluenceHint": "In Confluence über Insert → Markup → Confluence wiki einfügen.",
+  "confluenceImagesNote": "Bilder sind per Dateiname verlinkt: Die Dateien aus der .zip-Datei an die Confluence-Seite anhängen.",
+  "warnings": {
+    "encrypted": "Dieses Dokument scheint verschlüsselt zu sein, daher fehlen möglicherweise Inhalte.",
+    "sensitivity": "Dieses Dokument hat eine Vertraulichkeitsbezeichnung ({label}). Stellen Sie sicher, dass Sie es konvertieren und weitergeben dürfen.",
+    "confidentiality": "Dieses Dokument ist als vertraulich gekennzeichnet ({label}). Stellen Sie sicher, dass Sie es konvertieren dürfen.",
+    "protected": "Dieses Dokument hat Bearbeitungseinschränkungen, daher werden manche Inhalte möglicherweise nicht korrekt konvertiert.",
+    "contentLoss": "Einige Inhalte konnten nicht konvertiert werden und wurden weggelassen, etwa Formeln oder nicht unterstützte Objekte.",
+    "contentLossItems": "Einige Inhalte konnten nicht konvertiert werden und wurden weggelassen: {items}.",
+    "contentKinds": {
+      "equations": "Formeln",
+      "images": "Bilder",
+      "symbols": "Sonderzeichen",
+      "objects": "eingebettete Objekte",
+      "comments": "Kommentare",
+      "headersFooters": "Kopf- und Fußzeilen",
+      "textBoxes": "Textfelder",
+      "other": "andere Elemente"
+    },
+    "technical": "Technische Details"
+  },
+  "panelMarkdown": "Markdown",
+  "panelConfluence": "Confluence-Wiki",
+  "panelPreview": "Vorschau",
+  "steps": [
+    {
+      "t": "Ablegen",
+      "d": "Ziehen Sie eine .docx-Datei hinein oder klicken Sie zum Auswählen."
+    },
+    {
+      "t": "Umwandeln",
+      "d": "Die Umwandlung erfolgt im Browser — kein Server, kein Warten."
+    },
+    {
+      "t": "Kopieren oder speichern",
+      "d": "Kopieren Sie das Markdown, laden Sie eine .md-Datei herunter oder ein .zip mit Ihren Bildern."
+    }
+  ],
+  "conversionHeading": "Was konvertiert wird",
+  "conversionColElement": "Word-Element",
+  "conversionColOutput": "Markdown-Ausgabe",
+  "conversionRows": [
+    "Überschriften",
+    "Fett und kursiv",
+    "Geordnete und verschachtelte Listen",
+    "Tabellen",
+    "Links",
+    "Code",
+    "Bilder",
+    "Durchgestrichen",
+    "Hoch- & Tiefstellung",
+    "Fußnoten"
+  ],
+  "cliHeading": "Lieber die Kommandozeile?",
+  "cliBody": "Word to Markdown ist kostenlos und quelloffen. Nutzen Sie es als Kommandozeilen-Tool für skriptgesteuerte oder Stapel-Konvertierungen – derselbe Konverter, ganz ohne Browser.",
+  "cliCta": "Zur CLI",
+  "reverseHeading": "Andersherum?",
+  "reverseBody": "Um Markdown in ein formatiertes Word-Dokument umzuwandeln, nutzen Sie md2word.app. Vom selben Entwickler, mit demselben Versprechen: Alles geschieht in Ihrem Browser.",
+  "reverseCta": "Markdown in Word umwandeln",
+  "faqHeading": "Häufig gestellte Fragen",
+  "faqs": [
+    {
+      "q": "Wie wandle ich ein Word-Dokument in Markdown um?",
+      "a": "Ziehen Sie eine .docx-Datei auf die Seite (oder klicken Sie zum Auswählen). Word to Markdown wandelt sie im Browser um und zeigt das Markdown sofort an — kopieren Sie es oder laden Sie eine .md-Datei herunter."
+    },
+    {
+      "q": "Ist Word to Markdown kostenlos?",
+      "a": "Ja. Es ist völlig kostenlos und Open Source: ohne Anmeldung, ohne Werbung und ohne Begrenzung der Anzahl konvertierter Dokumente."
+    },
+    {
+      "q": "Werden meine Dokumente auf einen Server hochgeladen?",
+      "a": "Nein. Die Umwandlung erfolgt vollständig in Ihrem Browser mit JavaScript. Ihre Dateien verlassen nie Ihr Gerät und werden nie hochgeladen, gespeichert oder protokolliert."
+    },
+    {
+      "q": "Wie wandle ich ein Google Doc in Markdown um?",
+      "a": "Wählen Sie in Google Docs Datei → Herunterladen → Microsoft Word (.docx) und ziehen Sie diese .docx in Word to Markdown."
+    },
+    {
+      "q": "Kann ich eine .doc-Datei in Markdown umwandeln?",
+      "a": "Word to Markdown liest moderne .docx-Dateien. Wenn Sie eine ältere .doc-Datei haben, öffnen Sie sie in Word und speichern Sie sie als .docx (Datei → Speichern unter → Word-Dokument .docx), und ziehen Sie diese .docx-Datei dann hierher."
+    },
+    {
+      "q": "Welche Formatierung bleibt erhalten?",
+      "a": "Überschriften, fetter, kursiver und durchgestrichener Text, Hoch- und Tiefstellung, geordnete und verschachtelte Listen, Tabellen, Links, Code und Bilder werden in sauberes Markdown im GitHub-Stil umgewandelt."
+    },
+    {
+      "q": "Wie unterscheidet sich das von Pandoc?",
+      "a": "Pandoc ist ein leistungsstarker Konverter für die Kommandozeile, muss aber erst installiert und konfiguriert werden. Word to Markdown läuft sofort im Browser, ganz ohne Installation – einfach eine .docx-Datei ablegen. Für skriptgesteuerte oder Stapelverarbeitung gibt es zudem eine Kommandozeilen-Version."
+    },
+    {
+      "q": "Kann ich damit Dokumente für ChatGPT, Claude oder andere KI-Tools vorbereiten?",
+      "a": "Ja. Markdown ist ein sauberes, tokeneffizientes Format für große Sprachmodelle und RAG-Pipelines. Wenn Sie ein Word-Dokument zuerst in Markdown umwandeln, erhalten KI-Tools gut strukturierten Text – Überschriften, Listen und Tabellen – ohne den Ballast des binären .docx-Formats."
+    }
+  ],
+  "footer": {
+    "feedback": "Feedback",
+    "source": "Quellcode",
+    "donate": "Spenden",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutz",
+    "languagesLabel": "Sprache",
+    "linksLabel": "Seitenlinks"
+  },
+  "footerTagline": "Im Browser umgewandelt · nichts wird hochgeladen",
+  "homeAria": "Word to Markdown — Startseite",
+  "metaTitle": "Word to Markdown — Kostenloser .docx-zu-.md-Konverter",
+  "metaDescription": "Kostenloser Open-Source-Konverter, der Word (.docx) und Google Docs in sauberes Markdown im GitHub-Stil umwandelt — direkt im Browser. Nichts wird hochgeladen.",
+  "schemaDescription": "Kostenloses Open-Source-Tool, das Word (.docx) und Google Docs vollständig im Browser in sauberes Markdown im GitHub-Stil umwandelt.",
+  "schemaFeatureList": [
+    "Word (.docx) in Markdown umwandeln",
+    "Google Docs in Markdown umwandeln",
+    "Markdown-Ausgabe im GitHub-Stil",
+    "100% clientseitig — nichts wird hochgeladen",
+    "Bilder als Dateien extrahieren"
+  ],
+  "errorGeneric": "Beim Umwandeln des Dokuments ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+  "docFileError": "Dieses Tool liest moderne .docx-Dateien, keine älteren .doc-Dateien. Öffnen Sie Ihr Dokument in Word und wählen Sie Datei → Speichern unter → Word-Dokument (.docx), und ziehen Sie die .docx-Datei dann hierher.",
+  "documentTooLargeError": "Dieses Dokument ist zu groß zum Konvertieren: Entpackt ist es größer als 200 MB. Wenn es ein echtes Dokument ist, teilen Sie es in kleinere auf.",
+  "fileTooLargeError": "Diese Datei ist zu groß, um sie im Browser zu konvertieren. Bitte verwenden Sie eine .docx-Datei, die kleiner als 20 MB ist.",
+  "invalidFileError": "Diese Datei konnte nicht als Word-Dokument gelesen werden. Sie ist möglicherweise beschädigt oder keine .docx-Datei. Öffnen Sie sie in Word und speichern Sie sie erneut als .docx.",
+  "notWordFileError": "Das ist kein Word-Dokument und kann daher nicht konvertiert werden. Wählen Sie stattdessen eine .docx-Datei.",
+  "protectedFileError": "Dieses Dokument ist kennwortgeschützt oder eine ältere .doc-Datei. Entfernen Sie in Word das Kennwort oder speichern Sie es als .docx, und versuchen Sie es dann erneut.",
+  "copyFailed": "Automatisches Kopieren fehlgeschlagen. Markieren Sie das Markdown und kopieren Sie es mit Strg+C (⌘C auf dem Mac).",
+  "batchProgress": "Datei {current} von {total} wird konvertiert…",
+  "batchListLabel": "Konvertierte Dateien",
+  "batchHasWarnings": "Warnungen",
+  "batchSomeFailed": "Einige Dateien konnten nicht konvertiert werden. Die Liste zeigt, warum.",
+  "tooManyFiles": "Nur die ersten {max} Dateien wurden konvertiert. Fügen Sie die übrigen in einem weiteren Durchgang hinzu.",
+  "conversionAnnouncement": "Konvertierung abgeschlossen. Ihr Markdown ist fertig.",
+  "convertingStatus": "Wird konvertiert…",
+  "dismiss": "Schließen",
+  "suggestLanguage": "Auch auf Deutsch verfügbar",
+  "promo": {
+    "label": "Vom Macher",
+    "body": "Ich habe dieses kostenlose Tool entwickelt — und ich habe das Buch über offenes Arbeiten geschrieben. <strong>Open &amp; Async</strong> ist ein Handbuch für remote und verteilte Teams, gestützt auf mehr als ein Jahrzehnt Remote-first-Erfahrung bei GitHub.",
+    "cta": "Jetzt kaufen",
+    "coverAlt": "Buchcover von Open and Async",
+    "resultsLead": "Stark — ein weiteres Dokument raus aus Word und offen zugänglich. Ich habe das Handbuch für diese Arbeitsweise geschrieben:",
+    "resultsCta": "Open & Async ansehen"
+  }
+}

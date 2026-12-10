@@ -1,0 +1,167 @@
+{
+  "eyebrow": "Gratis · Open source · 100% di peramban",
+  "tagline": "Ubah berkas Word (.docx) menjadi Markdown yang rapi — sepenuhnya di peramban Anda. Berkas Anda tidak pernah diunggah.",
+  "trustBadge": "Mengonversi dokumen sejak 2014",
+  "flowFromAlt": "Dokumen Word",
+  "flowToAlt": "Berkas Markdown",
+  "dropzoneTitle": "Letakkan berkas .docx Anda di sini",
+  "dropzoneTitleTouch": "Pilih berkas .docx",
+  "dropzoneBrowsePrefix": "atau ",
+  "dropzoneBrowseLink": "klik untuk memilih berkas",
+  "dropzoneNote": "Hingga 20 MB · Dikonversi di perangkat ini, tidak pernah diunggah",
+  "googleDocHint": "Punya Google Doc? File → Unduh → Microsoft Word (.docx)",
+  "convertSectionAria": "Konversi dokumen",
+  "convertedLabel": "Dikonversi",
+  "copyButton": "Salin Markdown",
+  "copyConfluenceButton": "Salin markup wiki",
+  "copiedButton": "Tersalin!",
+  "downloadButton": "Unduh .md",
+  "downloadTxtButton": "Unduh .txt",
+  "downloadedButton": "Terunduh",
+  "downloadZipButton": "Unduh .zip",
+  "downloadAllButton": "Unduh semua (.zip)",
+  "downloadedZipButton": "Terunduh",
+  "convertAnother": "Konversi berkas lain",
+  "imagesNote": "Gambar disematkan langsung di Markdown ini. Berkas .zip berisi gambar tersebut sebagai berkas terpisah.",
+  "confluenceToggle": "Markup wiki Confluence",
+  "confluenceHint": "Di Confluence, tempel lewat Insert → Markup → Confluence wiki.",
+  "confluenceImagesNote": "Gambar ditautkan berdasarkan nama file: lampirkan file dari .zip ke halaman Confluence.",
+  "warnings": {
+    "encrypted": "Dokumen ini tampaknya terenkripsi, jadi sebagian konten mungkin hilang.",
+    "sensitivity": "Dokumen ini memiliki label sensitivitas ({label}). Pastikan Anda diizinkan untuk mengonversi dan membagikannya.",
+    "confidentiality": "Dokumen ini ditandai rahasia ({label}). Pastikan Anda diizinkan untuk mengonversinya.",
+    "protected": "Dokumen ini memiliki batasan pengeditan, jadi sebagian konten mungkin tidak terkonversi dengan benar.",
+    "contentLoss": "Sebagian konten tidak dapat dikonversi dan dihilangkan, seperti persamaan atau objek yang tidak didukung.",
+    "contentLossItems": "Sebagian konten tidak dapat dikonversi dan dihilangkan: {items}.",
+    "contentKinds": {
+      "equations": "persamaan",
+      "images": "gambar",
+      "symbols": "simbol khusus",
+      "objects": "objek tersemat",
+      "comments": "komentar",
+      "headersFooters": "header dan footer",
+      "textBoxes": "kotak teks",
+      "other": "elemen lain"
+    },
+    "technical": "Detail teknis"
+  },
+  "panelMarkdown": "Markdown",
+  "panelConfluence": "Wiki Confluence",
+  "panelPreview": "Pratinjau",
+  "steps": [
+    {
+      "t": "Letakkan",
+      "d": "Seret berkas .docx, atau klik untuk memilih."
+    },
+    {
+      "t": "Konversi",
+      "d": "Dikonversi di peramban Anda — tanpa server, tanpa menunggu."
+    },
+    {
+      "t": "Salin atau simpan",
+      "d": "Salin Markdown, unduh berkas .md, atau .zip berisi gambar Anda."
+    }
+  ],
+  "conversionHeading": "Apa yang dikonversi",
+  "conversionColElement": "Elemen Word",
+  "conversionColOutput": "Hasil Markdown",
+  "conversionRows": [
+    "Judul/heading",
+    "Tebal dan miring",
+    "Daftar berurutan dan bertingkat",
+    "Tabel",
+    "Tautan",
+    "Kode",
+    "Gambar",
+    "Coret",
+    "Superskrip & subskrip",
+    "Catatan kaki"
+  ],
+  "cliHeading": "Lebih suka baris perintah?",
+  "cliBody": "Word to Markdown gratis dan open source. Jalankan sebagai alat baris perintah untuk konversi terotomatisasi atau massal — konverter yang sama, tanpa perlu peramban.",
+  "cliCta": "Dapatkan CLI",
+  "reverseHeading": "Perlu arah sebaliknya?",
+  "reverseBody": "Untuk mengubah Markdown menjadi dokumen Word yang terformat, gunakan md2word.app. Pembuat yang sama, janji yang sama: semuanya terjadi di peramban Anda.",
+  "reverseCta": "Ubah Markdown ke Word",
+  "faqHeading": "Pertanyaan yang sering diajukan",
+  "faqs": [
+    {
+      "q": "Bagaimana cara mengonversi dokumen Word ke Markdown?",
+      "a": "Seret berkas .docx ke halaman (atau klik untuk memilih). Word to Markdown mengonversinya di peramban Anda dan langsung menampilkan Markdown — salin atau unduh sebagai berkas .md."
+    },
+    {
+      "q": "Apakah Word to Markdown gratis?",
+      "a": "Ya. Sepenuhnya gratis dan open source: tanpa pendaftaran, tanpa iklan, dan tanpa batas jumlah dokumen yang Anda konversi."
+    },
+    {
+      "q": "Apakah dokumen saya diunggah ke server?",
+      "a": "Tidak. Konversi terjadi sepenuhnya di peramban Anda menggunakan JavaScript. Berkas Anda tidak pernah meninggalkan perangkat dan tidak pernah diunggah, disimpan, atau dicatat."
+    },
+    {
+      "q": "Bagaimana cara mengonversi Google Doc ke Markdown?",
+      "a": "Di Google Docs, pilih File → Unduh → Microsoft Word (.docx), lalu letakkan berkas .docx tersebut ke Word to Markdown."
+    },
+    {
+      "q": "Bisakah saya mengonversi berkas .doc ke Markdown?",
+      "a": "Word to Markdown membaca berkas .docx modern. Jika Anda punya berkas .doc lama, buka di Word dan simpan sebagai .docx (File → Simpan Sebagai → Dokumen Word .docx), lalu seret berkas .docx itu ke sini."
+    },
+    {
+      "q": "Format apa saja yang dipertahankan?",
+      "a": "Judul, teks tebal, miring, dan coret, superskrip dan subskrip, daftar berurutan dan bertingkat, tabel, tautan, kode, dan gambar dikonversi menjadi Markdown bergaya GitHub yang rapi."
+    },
+    {
+      "q": "Apa bedanya dengan Pandoc?",
+      "a": "Pandoc adalah konverter baris perintah yang andal, tetapi harus dipasang dan dikonfigurasi terlebih dahulu. Word to Markdown berjalan langsung di peramban Anda tanpa perlu memasang apa pun — cukup letakkan berkas .docx. Untuk tugas terotomatisasi atau massal, versi baris perintah juga tersedia."
+    },
+    {
+      "q": "Bisakah saya memakainya untuk menyiapkan dokumen bagi ChatGPT, Claude, atau alat AI lainnya?",
+      "a": "Bisa. Markdown adalah format yang bersih dan hemat token untuk model bahasa besar dan alur RAG. Mengonversi dokumen Word ke Markdown terlebih dahulu memberi alat AI teks yang terstruktur rapi — judul, daftar, dan tabel — tanpa gangguan format biner .docx."
+    }
+  ],
+  "footer": {
+    "feedback": "Masukan",
+    "source": "Kode sumber",
+    "donate": "Donasi",
+    "terms": "Ketentuan",
+    "privacy": "Privasi",
+    "languagesLabel": "Bahasa",
+    "linksLabel": "Tautan situs"
+  },
+  "footerTagline": "Dikonversi di peramban Anda · tidak ada yang diunggah",
+  "homeAria": "Word to Markdown — beranda",
+  "metaTitle": "Word to Markdown — Konverter .docx ke .md Gratis",
+  "metaDescription": "Konverter gratis dan open source: Word (.docx) dan Google Docs menjadi Markdown bergaya GitHub yang rapi — sepenuhnya di peramban Anda. Tidak ada yang diunggah.",
+  "schemaDescription": "Alat gratis dan open source yang mengonversi Word (.docx) dan Google Docs menjadi Markdown bergaya GitHub yang rapi, sepenuhnya di peramban Anda.",
+  "schemaFeatureList": [
+    "Konversi Word (.docx) ke Markdown",
+    "Konversi Google Docs ke Markdown",
+    "Keluaran Markdown bergaya GitHub",
+    "100% di sisi klien — tidak ada yang diunggah",
+    "Ekstrak gambar ke berkas"
+  ],
+  "errorGeneric": "Terjadi kesalahan tak terduga saat mengonversi dokumen. Silakan coba lagi.",
+  "docFileError": "Alat ini membaca berkas .docx modern, bukan berkas .doc lama. Di Word, buka dokumen Anda dan pilih File → Simpan Sebagai → Dokumen Word (.docx), lalu seret berkas .docx itu ke sini.",
+  "documentTooLargeError": "Dokumen ini terlalu besar untuk dikonversi: setelah diekstrak ukurannya lebih dari 200 MB. Jika ini dokumen asli, coba bagi menjadi beberapa dokumen yang lebih kecil.",
+  "fileTooLargeError": "Berkas ini terlalu besar untuk dikonversi di peramban Anda. Coba berkas .docx yang lebih kecil dari 20 MB.",
+  "invalidFileError": "Berkas ini tidak dapat dibaca sebagai dokumen Word. Berkas mungkin rusak atau bukan berkas .docx. Coba buka di Word lalu simpan ulang sebagai .docx.",
+  "notWordFileError": "Ini bukan dokumen Word, jadi tidak dapat dikonversi. Pilih berkas .docx sebagai gantinya.",
+  "protectedFileError": "Dokumen ini dilindungi kata sandi atau merupakan berkas .doc lama. Di Word, hapus kata sandinya atau simpan sebagai .docx, lalu coba lagi.",
+  "copyFailed": "Tidak dapat menyalin secara otomatis. Pilih Markdown-nya dan salin dengan Ctrl+C (⌘C di Mac).",
+  "batchProgress": "Mengonversi {current} dari {total}…",
+  "batchListLabel": "Berkas yang dikonversi",
+  "batchHasWarnings": "Peringatan",
+  "batchSomeFailed": "Beberapa berkas tidak dapat dikonversi. Daftar menunjukkan alasannya.",
+  "tooManyFiles": "Hanya {max} berkas pertama yang dikonversi. Tambahkan sisanya dalam kelompok berikutnya.",
+  "conversionAnnouncement": "Konversi selesai. Markdown Anda sudah siap.",
+  "convertingStatus": "Mengonversi…",
+  "dismiss": "Tutup",
+  "suggestLanguage": "Juga tersedia dalam Bahasa Indonesia",
+  "promo": {
+    "label": "Dari pembuatnya",
+    "body": "Saya membuat alat gratis ini — dan saya menulis buku tentang bekerja secara terbuka. <strong>Open &amp; Async</strong> adalah panduan untuk tim jarak jauh dan terdistribusi, berdasarkan pelajaran dari lebih dari satu dekade bekerja jarak jauh di GitHub.",
+    "cta": "Beli sekarang",
+    "coverAlt": "Sampul buku Open and Async",
+    "resultsLead": "Bagus — satu dokumen lagi keluar dari Word dan menjadi terbuka. Saya menulis panduan untuk cara kerja seperti ini:",
+    "resultsCta": "Lihat Open & Async"
+  }
+}

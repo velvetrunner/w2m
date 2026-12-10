@@ -1,0 +1,167 @@
+{
+  "eyebrow": "Miễn phí · Mã nguồn mở · 100% trong trình duyệt",
+  "tagline": "Chuyển đổi tệp Word (.docx) sang Markdown gọn gàng — hoàn toàn trong trình duyệt của bạn. Tệp của bạn không bao giờ được tải lên.",
+  "trustBadge": "Chuyển đổi tài liệu từ năm 2014 đến nay",
+  "flowFromAlt": "Tài liệu Word",
+  "flowToAlt": "Tệp Markdown",
+  "dropzoneTitle": "Thả tệp .docx của bạn vào đây",
+  "dropzoneTitleTouch": "Chọn tệp .docx",
+  "dropzoneBrowsePrefix": "hoặc ",
+  "dropzoneBrowseLink": "nhấp để chọn tệp",
+  "dropzoneNote": "Tối đa 20 MB · Chuyển đổi ngay trên thiết bị này, không bao giờ được tải lên",
+  "googleDocHint": "Google Doc? Tệp → Tải xuống → Microsoft Word (.docx)",
+  "convertSectionAria": "Chuyển đổi tài liệu",
+  "convertedLabel": "Đã chuyển đổi",
+  "copyButton": "Sao chép Markdown",
+  "copyConfluenceButton": "Sao chép markup wiki",
+  "copiedButton": "Đã sao chép!",
+  "downloadButton": "Tải .md",
+  "downloadTxtButton": "Tải .txt",
+  "downloadedButton": "Đã tải xuống",
+  "downloadZipButton": "Tải .zip",
+  "downloadAllButton": "Tải tất cả (.zip)",
+  "downloadedZipButton": "Đã tải xuống",
+  "convertAnother": "Chuyển đổi tệp khác",
+  "imagesNote": "Hình ảnh được nhúng trực tiếp trong Markdown này. Tệp .zip chứa chúng dưới dạng các tệp riêng.",
+  "confluenceToggle": "Markup wiki Confluence",
+  "confluenceHint": "Trong Confluence, dán qua Insert → Markup → Confluence wiki.",
+  "confluenceImagesNote": "Hình ảnh được liên kết theo tên tệp: hãy đính kèm các tệp trong .zip vào trang Confluence.",
+  "warnings": {
+    "encrypted": "Tài liệu này có vẻ đã được mã hóa, nên có thể thiếu một số nội dung.",
+    "sensitivity": "Tài liệu này có nhãn độ nhạy cảm ({label}). Hãy đảm bảo bạn được phép chuyển đổi và chia sẻ tài liệu.",
+    "confidentiality": "Tài liệu này được đánh dấu là bảo mật ({label}). Hãy đảm bảo bạn được phép chuyển đổi tài liệu.",
+    "protected": "Tài liệu này có hạn chế chỉnh sửa, nên một số nội dung có thể không được chuyển đổi chính xác.",
+    "contentLoss": "Một số nội dung không thể chuyển đổi và đã bị bỏ qua, chẳng hạn như phương trình hoặc đối tượng không được hỗ trợ.",
+    "contentLossItems": "Một số nội dung không thể chuyển đổi và đã bị bỏ qua: {items}.",
+    "contentKinds": {
+      "equations": "phương trình",
+      "images": "hình ảnh",
+      "symbols": "ký hiệu đặc biệt",
+      "objects": "đối tượng nhúng",
+      "comments": "bình luận",
+      "headersFooters": "đầu trang và chân trang",
+      "textBoxes": "hộp văn bản",
+      "other": "phần tử khác"
+    },
+    "technical": "Chi tiết kỹ thuật"
+  },
+  "panelMarkdown": "Markdown",
+  "panelConfluence": "Wiki Confluence",
+  "panelPreview": "Xem trước",
+  "steps": [
+    {
+      "t": "Thả tệp",
+      "d": "Kéo tệp .docx vào, hoặc nhấp để chọn."
+    },
+    {
+      "t": "Chuyển đổi",
+      "d": "Chuyển đổi ngay trong trình duyệt — không máy chủ, không chờ đợi."
+    },
+    {
+      "t": "Sao chép hoặc lưu",
+      "d": "Sao chép Markdown, tải tệp .md, hoặc tệp .zip kèm hình ảnh của bạn."
+    }
+  ],
+  "conversionHeading": "Những gì được chuyển đổi",
+  "conversionColElement": "Thành phần Word",
+  "conversionColOutput": "Kết quả Markdown",
+  "conversionRows": [
+    "Tiêu đề",
+    "In đậm và in nghiêng",
+    "Danh sách có thứ tự và lồng nhau",
+    "Bảng",
+    "Liên kết",
+    "Mã",
+    "Hình ảnh",
+    "Gạch ngang",
+    "Chỉ số trên và chỉ số dưới",
+    "Chú thích cuối trang"
+  ],
+  "cliHeading": "Thích dùng dòng lệnh hơn?",
+  "cliBody": "Word to Markdown là phần mềm miễn phí và mã nguồn mở. Hãy dùng nó như một công cụ dòng lệnh để chuyển đổi theo kịch bản hoặc hàng loạt — vẫn là trình chuyển đổi đó, không cần trình duyệt.",
+  "cliCta": "Lấy CLI",
+  "reverseHeading": "Cần chuyển theo chiều ngược lại?",
+  "reverseBody": "Để chuyển Markdown thành tài liệu Word có định dạng, hãy dùng md2word.app. Cùng tác giả, cùng cam kết: mọi thứ diễn ra ngay trong trình duyệt của bạn.",
+  "reverseCta": "Chuyển Markdown sang Word",
+  "faqHeading": "Câu hỏi thường gặp",
+  "faqs": [
+    {
+      "q": "Làm cách nào để chuyển đổi tài liệu Word sang Markdown?",
+      "a": "Kéo tệp .docx vào trang (hoặc nhấp để chọn). Word to Markdown chuyển đổi ngay trong trình duyệt của bạn và hiển thị Markdown tức thì — sao chép hoặc tải xuống tệp .md."
+    },
+    {
+      "q": "Word to Markdown có miễn phí không?",
+      "a": "Có. Hoàn toàn miễn phí và mã nguồn mở: không cần đăng ký, không quảng cáo, và không giới hạn số tài liệu bạn chuyển đổi."
+    },
+    {
+      "q": "Tài liệu của tôi có được tải lên máy chủ không?",
+      "a": "Không. Việc chuyển đổi diễn ra hoàn toàn trong trình duyệt của bạn bằng JavaScript. Tệp của bạn không bao giờ rời khỏi thiết bị và không bao giờ được tải lên, lưu trữ hay ghi lại."
+    },
+    {
+      "q": "Làm cách nào để chuyển đổi Google Doc sang Markdown?",
+      "a": "Trong Google Docs, chọn Tệp → Tải xuống → Microsoft Word (.docx), rồi thả tệp .docx đó vào Word to Markdown."
+    },
+    {
+      "q": "Tôi có thể chuyển đổi tệp .doc sang Markdown không?",
+      "a": "Word to Markdown đọc các tệp .docx hiện đại. Nếu bạn có tệp .doc cũ hơn, hãy mở nó trong Word và lưu dưới dạng .docx (Tệp → Lưu dưới dạng → Tài liệu Word .docx), rồi kéo tệp .docx đó vào đây."
+    },
+    {
+      "q": "Những định dạng nào được giữ lại?",
+      "a": "Tiêu đề, chữ in đậm, in nghiêng và gạch ngang, chỉ số trên và chỉ số dưới, danh sách có thứ tự và lồng nhau, bảng, liên kết, mã và hình ảnh được chuyển thành Markdown gọn gàng theo chuẩn GitHub."
+    },
+    {
+      "q": "Công cụ này khác Pandoc như thế nào?",
+      "a": "Pandoc là một trình chuyển đổi dòng lệnh mạnh mẽ, nhưng phải cài đặt và cấu hình trước. Word to Markdown chạy ngay lập tức trong trình duyệt của bạn mà không cần cài gì — chỉ cần thả tệp .docx vào. Đối với các tác vụ theo kịch bản hoặc hàng loạt, cũng có phiên bản dòng lệnh."
+    },
+    {
+      "q": "Tôi có thể dùng công cụ này để chuẩn bị tài liệu cho ChatGPT, Claude hoặc các công cụ AI khác không?",
+      "a": "Có. Markdown là định dạng gọn gàng và tiết kiệm token cho các mô hình ngôn ngữ lớn và quy trình RAG. Việc chuyển tài liệu Word sang Markdown trước sẽ cung cấp cho các công cụ AI văn bản có cấu trúc rõ ràng — tiêu đề, danh sách và bảng — mà không có sự nhiễu của định dạng nhị phân .docx."
+    }
+  ],
+  "footer": {
+    "feedback": "Phản hồi",
+    "source": "Mã nguồn",
+    "donate": "Ủng hộ",
+    "terms": "Điều khoản",
+    "privacy": "Quyền riêng tư",
+    "languagesLabel": "Ngôn ngữ",
+    "linksLabel": "Liên kết trang"
+  },
+  "footerTagline": "Chuyển đổi trong trình duyệt của bạn · không có gì được tải lên",
+  "homeAria": "Word to Markdown — trang chủ",
+  "metaTitle": "Word to Markdown — Chuyển .docx sang .md miễn phí",
+  "metaDescription": "Công cụ miễn phí, mã nguồn mở chuyển Word (.docx) và Google Docs sang Markdown chuẩn GitHub gọn gàng — ngay trong trình duyệt. Không có gì được tải lên.",
+  "schemaDescription": "Công cụ miễn phí, mã nguồn mở giúp chuyển đổi Word (.docx) và Google Docs sang Markdown chuẩn GitHub gọn gàng, hoàn toàn trong trình duyệt của bạn.",
+  "schemaFeatureList": [
+    "Chuyển Word (.docx) sang Markdown",
+    "Chuyển Google Docs sang Markdown",
+    "Kết quả Markdown chuẩn GitHub",
+    "100% phía máy khách — không có gì được tải lên",
+    "Trích xuất hình ảnh ra tệp"
+  ],
+  "errorGeneric": "Đã xảy ra lỗi không mong muốn khi chuyển đổi tài liệu. Vui lòng thử lại.",
+  "docFileError": "Công cụ này đọc các tệp .docx hiện đại, không phải tệp .doc cũ. Trong Word, hãy mở tài liệu của bạn và chọn Tệp → Lưu dưới dạng → Tài liệu Word (.docx), rồi kéo tệp .docx đó vào đây.",
+  "documentTooLargeError": "Tài liệu này quá lớn để chuyển đổi: khi giải nén, nó vượt quá 200 MB. Nếu đây là tài liệu thật, hãy thử chia nó thành các tài liệu nhỏ hơn.",
+  "fileTooLargeError": "Tệp này quá lớn để chuyển đổi trong trình duyệt của bạn. Vui lòng thử tệp .docx nhỏ hơn 20 MB.",
+  "invalidFileError": "Không thể đọc tệp này dưới dạng tài liệu Word. Tệp có thể bị hỏng hoặc không phải tệp .docx. Hãy thử mở tệp trong Word rồi lưu lại dưới dạng .docx.",
+  "notWordFileError": "Đây không phải tài liệu Word nên không thể chuyển đổi. Hãy chọn một tệp .docx thay thế.",
+  "protectedFileError": "Tài liệu này được bảo vệ bằng mật khẩu hoặc là tệp .doc cũ. Trong Word, hãy gỡ mật khẩu hoặc lưu tài liệu dưới dạng .docx, rồi thử lại.",
+  "copyFailed": "Không thể tự động sao chép. Hãy chọn nội dung Markdown và sao chép bằng Ctrl+C (⌘C trên Mac).",
+  "batchProgress": "Đang chuyển đổi {current}/{total}…",
+  "batchListLabel": "Các tệp đã chuyển đổi",
+  "batchHasWarnings": "Cảnh báo",
+  "batchSomeFailed": "Không thể chuyển đổi một số tệp. Danh sách cho biết lý do.",
+  "tooManyFiles": "Chỉ {max} tệp đầu tiên được chuyển đổi. Hãy thêm các tệp còn lại trong lượt khác.",
+  "conversionAnnouncement": "Chuyển đổi hoàn tất. Markdown của bạn đã sẵn sàng.",
+  "convertingStatus": "Đang chuyển đổi…",
+  "dismiss": "Đóng",
+  "suggestLanguage": "Trang này cũng có bằng tiếng Việt",
+  "promo": {
+    "label": "Từ người tạo ra công cụ",
+    "body": "Tôi đã xây dựng công cụ miễn phí này — và tôi đã viết cuốn sách về cách làm việc cởi mở. <strong>Open &amp; Async</strong> là cẩm nang dành cho các nhóm làm việc từ xa và phân tán, đúc kết từ hơn một thập kỷ kinh nghiệm làm việc từ xa tại GitHub.",
+    "cta": "Mua ngay",
+    "coverAlt": "Bìa sách Open and Async",
+    "resultsLead": "Tuyệt — thêm một tài liệu nữa rời khỏi Word và trở nên cởi mở. Tôi đã viết cẩm nang cho cách làm việc này:",
+    "resultsCta": "Xem Open & Async"
+  }
+}
