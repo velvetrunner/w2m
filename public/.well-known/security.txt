@@ -2,6 +2,7 @@
 # Conversion runs entirely in your browser; no documents are uploaded.
 # Issues in the converter itself may also affect upstream, benbalter/word-to-markdown-js.
 
+Contact: https://github.com/velvetrunner/w2m/security/advisories/new
 Contact: mailto:ivan@ivan.place
 Expires: 2027-12-01T23:59:59.000Z
 Preferred-Languages: bg, en
