@@ -52,7 +52,8 @@ How to resolve the usual conflicts:
 | Files this fork deleted (other locales' `web/i18n/*.json`, `web/pwa/`, `web/content/guides/`, `src/cli.ts`, `src/mcp.ts`, promo …) | Keep them deleted: `git rm <file>`. |
 | `web/components/`, `web/layouts/`, `web/styles/`, `web/pages/` | This fork's version (`git checkout --ours <file>`), then port any behavior upstream added (a new element id the converter script needs, a new string key). |
 | `web/i18n/en.json`, `web/i18n/types.ts` | This fork's version, plus any new keys upstream added. Add each new key to `web/i18n/bg.json` too: `src/__tests__/i18n-completeness.test.ts` fails until every locale has every key. |
-| `package.json`, `package-lock.json` | This fork's `package.json` (name `w2m`, private, no `bin`), with upstream's new version numbers; then `npm install` to regenerate the lockfile. |
+| `package.json`, `package-lock.json` | This fork's `package.json` (name `w2m`, private, no `bin`), with upstream's new version numbers and this fork's `overrides` (they patch vulnerable transitive dependencies); then `npm install` to regenerate the lockfile. |
+| `uses:` / `image:` lines in `.github/workflows/` | This fork's SHA or digest pin (`actions/checkout@<sha> # v7`). Dependabot bumps the pins weekly. A new step upstream adds by tag gets pinned the same way; zizmor's `hash-pin` policy (`.github/zizmor.yml`) flags any that slip through. |
 | `wrangler.jsonc`, `astro.config.mjs` | This fork's domain, fonts and CSP; take upstream's other changes. |
 
 Then run `npm run check` and `npm run test:e2e`, and merge the pull request.

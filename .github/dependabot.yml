@@ -1,0 +1,22 @@
+# Keeps the workflows' pinned versions current. Actions are pinned to commit
+# SHAs (with the version in a comment) and zizmor to file hashes, so without
+# these updates the pins would go stale. npm packages aren't listed: their
+# versions arrive from upstream through upstream-sync.yml, and Dependabot's
+# security updates still cover them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: pip
+    directory: /.github/requirements
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

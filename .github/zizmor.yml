@@ -1,8 +1,9 @@
-# Actions are referenced by version tag, not SHA: the pin churn was noise
-# (see benbalter/renovate-config 2482ee7). Tell zizmor's unpinned-uses audit
-# that a tag is the intended policy, so it doesn't flag every step.
+# This fork pins every action to a commit SHA, with the version in a comment,
+# and Dependabot (.github/dependabot.yml) keeps the pins current. Upstream
+# references actions by version tag; when an upstream merge brings a tag back,
+# zizmor's unpinned-uses audit flags it so it gets pinned too.
 rules:
   unpinned-uses:
     config:
       policies:
-        '*': ref-pin
+        '*': hash-pin
