@@ -10,13 +10,11 @@ import {
   type ConversionResult,
 } from './worker-client.ts';
 import {
-  conversionErrorKind,
   conversionErrorMessage,
   showConversionError,
   showError,
   showWarnings,
 } from '../web/scripts/converter/alerts.ts';
-import { recordConversion } from '../web/scripts/converter/analytics.ts';
 import type { ConversionSource } from '../web/scripts/converter/conversion-sources.ts';
 import {
   MAX_BATCH_FILES,
@@ -52,7 +50,6 @@ import {
 import { session } from '../web/scripts/converter/session.ts';
 import { fillCounts, uiString } from '../web/scripts/converter/strings.ts';
 import { localizeWarnings } from '../web/scripts/converter/warnings.ts';
-import { registerWebMcpTools } from '../web/scripts/converter/webmcp.ts';
 
 // Speculatively start the conversion worker so the first conversion resolves
 // from cache instead of waiting on a download. Runs at most once, only on user
@@ -254,10 +251,11 @@ function endBatch(): void {
 // Run a conversion and show its result, shared by files and pasted HTML.
 // `fileName` is shown with the result; `buffer`, a .docx's bytes, is kept for
 // "Download .zip" (null for pasted HTML, which has no file to re-convert).
-// `source`, how the conversion started, goes to the anonymous counter.
+// `_source`, how the conversion started, is unused in this fork (upstream feeds
+// it to an anonymous counter); it stays so upstream merges apply cleanly.
 async function runConversion(
   fileName: string,
-  source: ConversionSource,
+  _source: ConversionSource,
   convert: () => Promise<{
     buffer: ArrayBuffer | null;
     result: ConversionResult;
@@ -281,7 +279,6 @@ async function runConversion(
       buffer,
     );
     revealResults(uiString('conversionAnnouncement'));
-    recordConversion('success', source);
 
     // Render the HTML preview last, off the interaction's critical path.
     void renderPreview(
@@ -294,7 +291,6 @@ async function runConversion(
     endBusy(true);
     // Pasted HTML has no file for the error to name.
     const errorFile = fileName === PASTED_NAME ? undefined : fileName;
-    recordConversion('error', source, conversionErrorKind(error, errorFile));
     showConversionError(error, errorFile);
   }
 }
@@ -339,14 +335,8 @@ async function processBatch(files: File[]): Promise<void> {
         entry.warnings = localizeWarnings(result.warningDetails);
         // Only a document with images needs its bytes again, for the .zip.
         entry.buffer = hasInlineImages(result.markdown) ? buffer : null;
-        recordConversion('success', 'batch');
       } catch (error) {
         entry.error = conversionErrorMessage(error, file.name);
-        recordConversion(
-          'error',
-          'batch',
-          conversionErrorKind(error, file.name),
-        );
       }
       // A newer drop, or Convert another, replaced this batch.
       if (!isCurrent()) return;
@@ -496,42 +486,8 @@ function resetConverter(): void {
   fileInput?.focus();
 }
 
-// Convert a .docx for an agent (WebMCP) and show it on the page like a drop,
-// so the person sees what the agent did. Resolves with the result, or
-// rejects with the error the page shows.
-async function convertForAgent(
-  fileName: string,
-  buffer: ArrayBuffer,
-): Promise<ConversionResult> {
-  prefetchConverter();
-  let outcome: { result: ConversionResult } | { error: unknown } | undefined;
-  await runConversion(fileName, 'webmcp', async () => {
-    try {
-      const result = await convertBuffer(buffer);
-      outcome = { result };
-      return { buffer, result };
-    } catch (error) {
-      outcome = { error };
-      throw error;
-    }
-  });
-  if (outcome && 'result' in outcome) return outcome.result;
-  throw outcome?.error ?? new Error('The conversion was superseded.');
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   initFormatToggle();
-  registerWebMcpTools({
-    convert: convertForAgent,
-    current: () =>
-      session.lastMarkdown
-        ? {
-            fileName:
-              document.getElementById('filename')?.textContent ?? 'document',
-            markdown: session.lastMarkdown,
-          }
-        : null,
-  });
 
   const inputElement = document.getElementById(
     'file',

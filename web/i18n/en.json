@@ -1,15 +1,12 @@
 {
-  "eyebrow": "Free · Open source · 100% in your browser",
-  "tagline": "Convert Word (.docx) files to clean Markdown, entirely in your browser. Your files are never uploaded.",
-  "trustBadge": "Converting docs since 2014",
-  "flowFromAlt": "Word document",
-  "flowToAlt": "Markdown file",
+  "heading": "Word to Markdown",
+  "tagline": "Drop in a Word (.docx) file and get clean Markdown back. The conversion runs in your browser, so the file never leaves your device.",
   "dropzoneTitle": "Drop your .docx here",
   "dropzoneTitleTouch": "Choose a .docx file",
   "dropzoneBrowsePrefix": "or ",
-  "dropzoneBrowseLink": "click to choose a file",
-  "dropzoneNote": "Up to 20 MB · Converted on this device, never uploaded",
-  "googleDocHint": "Google Doc? File → Download → Microsoft Word (.docx)",
+  "dropzoneBrowseLink": "choose a file",
+  "dropzoneNote": "Up to 20 MB. Converted on this device, never uploaded.",
+  "googleDocHint": "From Google Docs? Use File → Download → Microsoft Word (.docx).",
   "convertSectionAria": "Convert a document",
   "convertedLabel": "Converted",
   "copyButton": "Copy Markdown",
@@ -48,18 +45,19 @@
   "panelMarkdown": "Markdown",
   "panelConfluence": "Confluence wiki",
   "panelPreview": "Preview",
+  "stepsHeading": "How it works",
   "steps": [
     {
-      "t": "Drop",
-      "d": "Drag in a .docx file, or click to choose one."
+      "t": "Add a file",
+      "d": "Drag a .docx onto the page, choose one, or paste copied text from Word or Google Docs."
     },
     {
       "t": "Convert",
-      "d": "It converts in your browser: no server, no waiting."
+      "d": "Your browser converts it on the spot. Nothing is sent to a server."
     },
     {
       "t": "Copy or save",
-      "d": "Copy the Markdown, download a .md file, or grab a .zip with your images."
+      "d": "Copy the Markdown, download a .md file, or get a .zip with the images as files."
     }
   ],
   "conversionHeading": "What gets converted",
@@ -77,66 +75,57 @@
     "Superscript & subscript",
     "Footnotes"
   ],
-  "cliHeading": "Prefer the command line?",
-  "cliBody": "Word to Markdown is free and open source. Run it as a command-line tool for scripted or batch conversions. Same converter, no browser needed.",
-  "cliCta": "Get the CLI",
-  "reverseHeading": "Going the other way?",
-  "reverseBody": "To turn Markdown into a formatted Word document, use md2word.app. Same maker, same promise: it all happens in your browser.",
-  "reverseCta": "Convert Markdown to Word",
   "faqHeading": "Frequently asked questions",
   "faqs": [
     {
       "q": "How do I convert a Word document to Markdown?",
-      "a": "Drag a .docx file onto the page (or click to browse). Word to Markdown converts it in your browser and shows the Markdown instantly. Copy it or download a .md file."
-    },
-    {
-      "q": "Is Word to Markdown free?",
-      "a": "Yes. It is completely free and open source: no sign-up, no ads, and no limit on how many documents you convert."
+      "a": "Drag a .docx file onto the page, or choose one. The Markdown appears right away: copy it or download it as a .md file."
     },
     {
       "q": "Are my documents uploaded to a server?",
-      "a": "No. Conversion happens entirely in your browser using JavaScript. Your files never leave your device and are never uploaded, stored, or logged."
+      "a": "No. The conversion runs entirely in your browser. Your files never leave your device and are not uploaded, stored, or logged."
     },
     {
-      "q": "How do I convert a Google Doc to Markdown?",
-      "a": "In Google Docs, choose File → Download → Microsoft Word (.docx), then drop that .docx into Word to Markdown."
+      "q": "Is it free?",
+      "a": "Yes. There is no sign-up, no ads, and no limit on how many documents you convert."
     },
     {
-      "q": "Can I convert a .doc file to Markdown?",
-      "a": "Word to Markdown reads modern .docx files. If you have an older .doc file, open it in Word and save it as .docx (File → Save As → Word Document .docx), then drop that .docx in."
+      "q": "How do I convert a Google Doc?",
+      "a": "In Google Docs, choose File → Download → Microsoft Word (.docx), then drop that file here. You can also copy text from the Google Doc and paste it onto this page."
     },
     {
-      "q": "What formatting is preserved?",
-      "a": "Headings, bold, italic, and strikethrough text, superscript and subscript, ordered and nested lists, tables, links, code, and images are converted to clean, GitHub-flavored Markdown."
+      "q": "Can I convert an older .doc file?",
+      "a": "Only modern .docx files are supported. Open the .doc file in Word, choose File → Save As → Word Document (.docx), then drop the new file here."
     },
     {
-      "q": "How is this different from Pandoc?",
-      "a": "Pandoc is a powerful command-line converter, but it has to be installed and configured first. Word to Markdown runs instantly in your browser with nothing to install. Just drop in a .docx. For scripted or batch jobs, a command-line version is available too."
+      "q": "What formatting is kept?",
+      "a": "Headings, bold, italic and strikethrough text, superscript and subscript, ordered and nested lists, tables, links, code, footnotes, and images become clean, GitHub-flavored Markdown."
     },
     {
-      "q": "Can I use this to prepare documents for ChatGPT, Claude, or other AI tools?",
-      "a": "Yes. Markdown is a clean, token-efficient format for large language models and RAG pipelines. Converting a Word document to Markdown first gives AI tools well-structured text (headings, lists, and tables) without the noise of binary .docx formatting."
+      "q": "Can I convert several files at once?",
+      "a": "Yes. Drop or choose several .docx files together. They convert one after another, and you can download them all as one .zip."
+    },
+    {
+      "q": "Is this useful for ChatGPT, Claude, or other AI tools?",
+      "a": "Yes. Markdown gives AI tools well-structured text, with headings, lists, and tables, without the noise of the .docx format."
     }
   ],
   "footer": {
-    "feedback": "Feedback",
-    "source": "Source",
-    "donate": "Donate",
+    "credit": "Built on {project} by {author}, under the Apache 2.0 license.",
     "terms": "Terms",
     "privacy": "Privacy",
     "languagesLabel": "Language",
     "linksLabel": "Site links"
   },
-  "footerTagline": "Converted in your browser · nothing is uploaded",
-  "homeAria": "Word to Markdown — home",
-  "metaTitle": "Word to Markdown — Free .docx to .md Converter",
-  "metaDescription": "Free, open-source converter that turns Word (.docx) and Google Docs into clean, GitHub-flavored Markdown — entirely in your browser. Nothing is uploaded.",
-  "schemaDescription": "Free, open-source tool that converts Word (.docx) and Google Docs to clean, GitHub-flavored Markdown entirely in your browser.",
+  "homeAria": "w2m, Word to Markdown: home",
+  "metaTitle": "Word to Markdown: convert .docx to .md in your browser",
+  "metaDescription": "Convert Word (.docx) and Google Docs to clean, GitHub-flavored Markdown. The conversion runs in your browser; nothing is uploaded.",
+  "schemaDescription": "Converts Word (.docx) and Google Docs to clean, GitHub-flavored Markdown entirely in the browser.",
   "schemaFeatureList": [
     "Convert Word (.docx) to Markdown",
     "Convert Google Docs to Markdown",
     "GitHub-flavored Markdown output",
-    "100% client-side: nothing is uploaded",
+    "Runs in the browser: nothing is uploaded",
     "Extract images to files"
   ],
   "errorGeneric": "An unexpected error occurred while converting the document. Please try again.",
@@ -155,13 +144,5 @@
   "conversionAnnouncement": "Conversion complete. Your Markdown is ready.",
   "convertingStatus": "Converting…",
   "dismiss": "Dismiss",
-  "suggestLanguage": "Also available in English",
-  "promo": {
-    "label": "From the maker",
-    "body": "I built this free tool — and I wrote the book on working in the open. <strong>Open &amp; Async</strong> is a playbook for remote and distributed teams, drawing on more than a decade of remote-first lessons from GitHub.",
-    "cta": "Buy now",
-    "coverAlt": "Open and Async book cover",
-    "resultsLead": "Nice — one more doc out of Word and into the open. I wrote the playbook for working this way:",
-    "resultsCta": "See Open & Async"
-  }
+  "suggestLanguage": "Also available in English"
 }

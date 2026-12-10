@@ -6,26 +6,7 @@ import type { UIStrings } from './types';
 // diagnostics for .astro files, so it can't catch a missing JSON key). See
 // web/i18n/README.md.
 import en from './en.json';
-import id from './id.json';
-import vi from './vi.json';
-import pt from './pt.json';
-import es from './es.json';
-import de from './de.json';
-import fr from './fr.json';
-import zh from './zh.json';
-import zhHant from './zh-hant.json';
-import ar from './ar.json';
-import ja from './ja.json';
-import ko from './ko.json';
-import ru from './ru.json';
-import it from './it.json';
-import nl from './nl.json';
-import pl from './pl.json';
-import tr from './tr.json';
-import hi from './hi.json';
-import th from './th.json';
-import uk from './uk.json';
-import sv from './sv.json';
+import bg from './bg.json';
 
 import { defaultLocale, locales, type Locale } from './locales';
 
@@ -38,26 +19,7 @@ export type { Locale, LocaleMeta } from './locales';
 // entry in ./locales.ts can't ship half-wired.
 const dictionaries: Record<Locale, UIStrings> = {
   en,
-  id,
-  vi,
-  pt,
-  es,
-  ar,
-  de,
-  fr,
-  zh,
-  'zh-hant': zhHant,
-  ja,
-  ko,
-  ru,
-  it,
-  nl,
-  pl,
-  tr,
-  hi,
-  th,
-  uk,
-  sv,
+  bg,
 };
 
 /** Narrow an arbitrary string (e.g. Astro.currentLocale) to a known Locale. */

@@ -1,22 +1,17 @@
 import { jest } from '@jest/globals';
-import worker, { ERROR_KINDS, SOURCES } from '../../worker/index.js';
-import { CONVERSION_ERROR_KINDS } from '../../web/scripts/converter/conversion-errors.ts';
-import { CONVERSION_SOURCES } from '../../web/scripts/converter/conversion-sources.ts';
+import worker from '../../worker/index.js';
 
-// Tests for the Cloudflare Worker fetch handler (worker/index.js): the anonymous
-// conversion counter at /api/event, asset passthrough, and the (unchanged) root
-// locale redirect. pickLocale's matching logic is covered separately in
+// Tests for the Cloudflare Worker fetch handler (worker/index.js): asset
+// passthrough, Markdown negotiation, and the root locale redirect. pickLocale's matching logic is covered separately in
 // i18n-redirect.test.ts. Request/Response/URL are Node globals here. `jest` is
 // imported explicitly because it is not injected as a global under ESM.
 
 interface MockEnv {
-  EVENTS?: { writeDataPoint: ReturnType<typeof jest.fn> };
   ASSETS: { fetch: ReturnType<typeof jest.fn> };
 }
 
 function makeEnv(overrides: Partial<MockEnv> = {}): MockEnv {
   return {
-    EVENTS: { writeDataPoint: jest.fn() },
     ASSETS: {
       fetch: jest.fn(async () => new Response('asset', { status: 200 })),
     },
@@ -24,235 +19,14 @@ function makeEnv(overrides: Partial<MockEnv> = {}): MockEnv {
   };
 }
 
-// A beacon as the browser sends it from one of our pages
-const SAME_ORIGIN_POST = {
-  method: 'POST',
-  headers: { Origin: 'https://word2md.com', 'Sec-Fetch-Site': 'same-origin' },
-};
-
 describe('worker fetch handler', () => {
-  describe('POST /api/event (conversion counter)', () => {
-    it('records one data point with outcome + locale + source and returns 204', async () => {
-      const env = makeEnv();
-      const res = await worker.fetch(
-        new Request(
-          'https://word2md.com/api/event?o=success&l=de&s=drop',
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-
-      expect(res.status).toBe(204);
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledTimes(1);
-      // No content, filename, size, or identifier — just outcome, page language,
-      // and how the conversion started, with the source appended as blob4.
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'success', 'de', 'drop', 'none'],
-        doubles: [1],
-      });
-      // The counter must not fall through to asset serving.
-      expect(env.ASSETS.fetch).not.toHaveBeenCalled();
-    });
-
-    it('records the error outcome when o=error', async () => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request(
-          'https://word2md.com/api/event?o=error&l=en&s=webmcp&e=protected',
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'error', 'en', 'webmcp', 'protected'],
-        doubles: [1],
-      });
-    });
-
-    it('bounds caller-supplied dimensions: bad outcome → success, unknown locale and source → other', async () => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request(
-          'https://word2md.com/api/event?o=garbage&l=zz&s=upload',
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'success', 'other', 'other', 'none'],
-        doubles: [1],
-      });
-    });
-
-    it('defaults missing params to success/other', async () => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request('https://word2md.com/api/event', SAME_ORIGIN_POST),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'success', 'other', 'other', 'none'],
-        doubles: [1],
-      });
-    });
-
-    it.each(['drop', 'paste', 'batch', 'webmcp'])(
-      'records source %s as blob4, after the existing dimensions',
-      async (source) => {
-        const env = makeEnv();
-        await worker.fetch(
-          new Request(
-            `https://word2md.com/api/event?o=success&l=en&s=${source}`,
-            SAME_ORIGIN_POST,
-          ),
-          env,
-        );
-        expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-          blobs: ['convert', 'success', 'en', source, 'none'],
-          doubles: [1],
-        });
-      },
-    );
-
-    it.each([
-      ['an unknown source', 'other'],
-      ['a source in the wrong case', 'WebMCP'],
-      ['a long caller-supplied string', 'x'.repeat(500)],
-    ])('records %s as other', async (_, source) => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request(
-          `https://word2md.com/api/event?o=success&l=en&s=${encodeURIComponent(source)}`,
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'success', 'en', 'other', 'none'],
-        doubles: [1],
-      });
-    });
-
-    it.each([
-      'not-docx',
-      'protected',
-      'invalid',
-      'timeout',
-      'load',
-      'conversion',
-      'too-large',
-    ])('records error kind %s as blob5, after the source', async (kind) => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request(
-          `https://word2md.com/api/event?o=error&l=en&s=drop&e=${kind}`,
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'error', 'en', 'drop', kind],
-        doubles: [1],
-      });
-    });
-
-    it.each([
-      ['an unknown kind', '&e=legacy-doc'],
-      ['a long caller-supplied string', `&e=${'x'.repeat(500)}`],
-      ['no kind', ''],
-    ])('records an error with %s as other', async (_, param) => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request(
-          `https://word2md.com/api/event?o=error&l=en&s=paste${param}`,
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'error', 'en', 'paste', 'other'],
-        doubles: [1],
-      });
-    });
-
-    it('records none as the error kind of a success, whatever e says', async () => {
-      const env = makeEnv();
-      await worker.fetch(
-        new Request(
-          'https://word2md.com/api/event?o=success&l=en&s=drop&e=invalid',
-          SAME_ORIGIN_POST,
-        ),
-        env,
-      );
-      expect(env.EVENTS!.writeDataPoint).toHaveBeenCalledWith({
-        blobs: ['convert', 'success', 'en', 'drop', 'none'],
-        doubles: [1],
-      });
-    });
-
-    it('bounds error kinds to the list the browser maps errors to', () => {
-      expect(ERROR_KINDS).toBe(CONVERSION_ERROR_KINDS);
-    });
-
-    it('bounds sources to the list the browser beacon sends', () => {
-      // One source of truth: the Worker bounds to the same list the client
-      // types its beacon against.
-      expect(SOURCES).toBe(CONVERSION_SOURCES);
-      expect([...SOURCES]).toEqual(['drop', 'paste', 'batch', 'webmcp']);
-    });
-
-    it('rejects non-POST methods without recording anything', async () => {
-      const env = makeEnv();
-      const res = await worker.fetch(
-        new Request('https://word2md.com/api/event', { method: 'GET' }),
-        env,
-      );
-
-      expect(res.status).toBe(405);
-      expect(res.headers.get('Allow')).toBe('POST');
-      expect(env.EVENTS!.writeDataPoint).not.toHaveBeenCalled();
-      expect(env.ASSETS.fetch).not.toHaveBeenCalled();
-    });
-
-    it.each([
-      ['no Origin', {}],
-      ['a foreign Origin', { Origin: 'https://evil.example' }],
-      [
-        'a cross-site fetch',
-        { Origin: 'https://word2md.com', 'Sec-Fetch-Site': 'cross-site' },
-      ],
-    ])('rejects a beacon with %s without recording it', async (_, headers) => {
-      const env = makeEnv();
-      const res = await worker.fetch(
-        new Request('https://word2md.com/api/event', {
-          method: 'POST',
-          headers,
-        }),
-        env,
-      );
-      expect(res.status).toBe(403);
-      expect(env.EVENTS!.writeDataPoint).not.toHaveBeenCalled();
-    });
-
-    it('still returns 204 when the Analytics Engine binding is absent', async () => {
-      // e.g. a deploy without the binding; the endpoint degrades to a no-op.
-      const env = makeEnv({ EVENTS: undefined });
-      const res = await worker.fetch(
-        new Request('https://word2md.com/api/event', SAME_ORIGIN_POST),
-        env,
-      );
-      expect(res.status).toBe(204);
-    });
-  });
-
   describe('asset passthrough', () => {
-    it('delegates non-event, non-root paths to the ASSETS binding', async () => {
+    it('delegates non-root paths to the ASSETS binding', async () => {
       const env = makeEnv();
-      const req = new Request('https://word2md.com/privacy/');
+      const req = new Request('https://w2m.ivan.place/privacy/');
       const res = await worker.fetch(req, env);
 
       expect(env.ASSETS.fetch).toHaveBeenCalledWith(req);
-      expect(env.EVENTS!.writeDataPoint).not.toHaveBeenCalled();
       expect(res.status).toBe(200);
     });
   });
@@ -277,8 +51,8 @@ describe('worker fetch handler', () => {
     it("serves the root's Markdown twin to agents, ahead of the locale redirect", async () => {
       const env = markdownEnv();
       const res = await worker.fetch(
-        new Request('https://word2md.com/', {
-          headers: { ...MARKDOWN.headers, 'Accept-Language': 'de' },
+        new Request('https://w2m.ivan.place/', {
+          headers: { ...MARKDOWN.headers, 'Accept-Language': 'bg' },
         }),
         env,
       );
@@ -293,7 +67,7 @@ describe('worker fetch handler', () => {
     it('labels the twin as UTF-8, as RFC 7763 requires', async () => {
       // The mock asset, like Static Assets by default, has no charset.
       const res = await worker.fetch(
-        new Request('https://word2md.com/', MARKDOWN),
+        new Request('https://w2m.ivan.place/', MARKDOWN),
         markdownEnv(),
       );
 
@@ -305,7 +79,7 @@ describe('worker fetch handler', () => {
     it("serves a legal page's twin", async () => {
       const env = markdownEnv();
       const res = await worker.fetch(
-        new Request('https://word2md.com/privacy/', MARKDOWN),
+        new Request('https://w2m.ivan.place/privacy/', MARKDOWN),
         env,
       );
 
@@ -317,7 +91,7 @@ describe('worker fetch handler', () => {
     it('serves browsers HTML that varies on Accept', async () => {
       const env = markdownEnv();
       const res = await worker.fetch(
-        new Request('https://word2md.com/privacy/', {
+        new Request('https://w2m.ivan.place/privacy/', {
           headers: { Accept: 'text/html,*/*;q=0.8' },
         }),
         env,
@@ -333,7 +107,7 @@ describe('worker fetch handler', () => {
         .mockImplementationOnce(async () => new Response('nf', { status: 404 }))
         .mockImplementationOnce(async () => new Response('<html>'));
       const res = await worker.fetch(
-        new Request('https://word2md.com/privacy/', MARKDOWN),
+        new Request('https://w2m.ivan.place/privacy/', MARKDOWN),
         env,
       );
 
@@ -341,41 +115,40 @@ describe('worker fetch handler', () => {
     });
   });
 
-  describe('root locale redirect (unchanged by the counter)', () => {
-    it('302-redirects a first-time non-English visitor and counts nothing', async () => {
+  describe('root locale redirect', () => {
+    it('302-redirects a first-time Bulgarian visitor', async () => {
       const env = makeEnv();
-      const req = new Request('https://word2md.com/', {
-        headers: { 'Accept-Language': 'de-DE,de;q=0.9' },
+      const req = new Request('https://w2m.ivan.place/', {
+        headers: { 'Accept-Language': 'bg-BG,bg;q=0.9' },
       });
       const res = await worker.fetch(req, env);
 
       expect(res.status).toBe(302);
-      expect(res.headers.get('Location')).toBe('https://word2md.com/de/');
+      expect(res.headers.get('Location')).toBe('https://w2m.ivan.place/bg/');
       expect(res.headers.get('Set-Cookie')).toBe(
-        'lang=de; Path=/; Max-Age=31536000; SameSite=Lax; Secure',
+        'lang=bg; Path=/; Max-Age=31536000; SameSite=Lax; Secure',
       );
       expect(res.headers.get('Vary')).toBe('Accept-Language, Cookie, Accept');
       expect(res.headers.get('Cache-Control')).toBe('no-store');
       expect(env.ASSETS.fetch).not.toHaveBeenCalled();
-      expect(env.EVENTS!.writeDataPoint).not.toHaveBeenCalled();
     });
 
     it('keeps the query string on the redirect', async () => {
       const res = await worker.fetch(
-        new Request('https://word2md.com/?utm_source=x', {
-          headers: { 'Accept-Language': 'fr' },
+        new Request('https://w2m.ivan.place/?utm_source=x', {
+          headers: { 'Accept-Language': 'bg' },
         }),
         makeEnv(),
       );
       expect(res.headers.get('Location')).toBe(
-        'https://word2md.com/fr/?utm_source=x',
+        'https://w2m.ivan.place/bg/?utm_source=x',
       );
     });
 
     it('serves the root from assets when a lang cookie is already set', async () => {
       const env = makeEnv();
-      const req = new Request('https://word2md.com/', {
-        headers: { 'Accept-Language': 'de-DE', Cookie: 'lang=de' },
+      const req = new Request('https://w2m.ivan.place/', {
+        headers: { 'Accept-Language': 'bg-BG', Cookie: 'lang=bg' },
       });
       const res = await worker.fetch(req, env);
 
@@ -388,8 +161,8 @@ describe('worker fetch handler', () => {
 
     it('leaves Vary off other asset paths', async () => {
       const res = await worker.fetch(
-        new Request('https://word2md.com/de/', {
-          headers: { 'Accept-Language': 'de-DE' },
+        new Request('https://w2m.ivan.place/bg/', {
+          headers: { 'Accept-Language': 'bg-BG' },
         }),
         makeEnv(),
       );
@@ -457,7 +230,7 @@ describe('worker fetch handler', () => {
     }
 
     function rootRequest(headers: Record<string, string>, country?: string) {
-      const req = new Request('https://word2md.com/', { headers });
+      const req = new Request('https://w2m.ivan.place/', { headers });
       if (country) Object.defineProperty(req, 'cf', { value: { country } });
       return req;
     }
@@ -471,12 +244,12 @@ describe('worker fetch handler', () => {
             Cookie: 'lang=en',
             'If-None-Match': '"abc"',
           },
-          'ID',
+          'BG',
         ),
         env,
       );
 
-      expect(await res.text()).toContain('data-suggest-locale="id"');
+      expect(await res.text()).toContain('data-suggest-locale="bg"');
       // Per-visitor response: never cached, no validators.
       expect(res.headers.get('Cache-Control')).toBe('private, no-store');
       expect(res.headers.get('ETag')).toBeNull();
@@ -489,7 +262,7 @@ describe('worker fetch handler', () => {
       const env = htmlEnv();
       const req = rootRequest(
         { 'Accept-Language': 'en-US', Cookie: 'lang=en; hint=off' },
-        'ID',
+        'BG',
       );
       const res = await worker.fetch(req, env);
 
@@ -509,11 +282,11 @@ describe('worker fetch handler', () => {
       const res = await worker.fetch(
         rootRequest(
           { 'Accept-Language': 'en-US', Cookie: 'lang=en; hint=offer' },
-          'ID',
+          'BG',
         ),
         htmlEnv(),
       );
-      expect(await res.text()).toContain('data-suggest-locale="id"');
+      expect(await res.text()).toContain('data-suggest-locale="bg"');
     });
 
     it('passes a non-OK asset response through untagged', async () => {
@@ -523,7 +296,7 @@ describe('worker fetch handler', () => {
         },
       });
       const res = await worker.fetch(
-        rootRequest({ 'Accept-Language': 'en-US', Cookie: 'lang=en' }, 'ID'),
+        rootRequest({ 'Accept-Language': 'en-US', Cookie: 'lang=en' }, 'BG'),
         env,
       );
       expect(res.status).toBe(503);

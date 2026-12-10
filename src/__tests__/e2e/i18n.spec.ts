@@ -1,14 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-const de = JSON.parse(
-  readFileSync(new URL('../../../web/i18n/de.json', import.meta.url), 'utf8'),
+const bg = JSON.parse(
+  readFileSync(new URL('../../../web/i18n/bg.json', import.meta.url), 'utf8'),
 );
 
-// Verifies the i18n foundation: the localized route renders, the page advertises
-// the correct language + a complete self-referential hreflang cluster, and the
-// converter still works in the localized page. Mirrors the Layout invariants
-// (single <h1>, footer hrefs present once).
+// Verifies the i18n foundation: English at the root and Bulgarian at /bg/
+// render, each page advertises its language and a complete self-referential
+// hreflang cluster, and the converter works (and reports errors) in Bulgarian.
+// Mirrors the Layout invariants (single <h1>, footer navs present).
+
+const SITE = 'https://w2m.ivan.place';
 
 test.describe('Internationalization', () => {
   test('English home advertises a self-referential hreflang cluster', async ({
@@ -19,14 +21,13 @@ test.describe('Internationalization', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://word2md.com/',
+      `${SITE}/`,
     );
 
-    // Cluster must list en, id, AND x-default (self-referential).
     for (const [hreflang, href] of [
-      ['en', 'https://word2md.com/'],
-      ['id', 'https://word2md.com/id/'],
-      ['x-default', 'https://word2md.com/'],
+      ['en', `${SITE}/`],
+      ['bg', `${SITE}/bg/`],
+      ['x-default', `${SITE}/`],
     ]) {
       await expect(
         page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`),
@@ -34,35 +35,29 @@ test.describe('Internationalization', () => {
     }
   });
 
-  test('Indonesian home renders translated content at /id/', async ({
+  test('Bulgarian home renders translated content at /bg/', async ({
     page,
   }) => {
-    await page.goto('/id/');
+    await page.goto('/bg/');
 
-    await expect(page.locator('html')).toHaveAttribute('lang', 'id');
-
-    // Canonical is self-referential to /id/, not the English root.
+    await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://word2md.com/id/',
+      `${SITE}/bg/`,
     );
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
       'content',
-      'id_ID',
+      'bg_BG',
     );
+    await expect(page.getByText(bg.faqHeading)).toBeVisible();
 
-    // Translated copy is present (FAQ heading is a stable, visible string).
-    await expect(
-      page.getByText('Pertanyaan yang sering diajukan'),
-    ).toBeVisible();
-
-    // Exactly one <h1> (Layout invariant), still the brand wordmark.
+    // Exactly one <h1> (Layout invariant), the translated heading.
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText('Word to Markdown');
+    await expect(page.locator('h1')).toContainText(bg.heading);
   });
 
-  test('converter works on the Indonesian page', async ({ page }) => {
-    await page.goto('/id/');
+  test('converter works on the Bulgarian page', async ({ page }) => {
+    await page.goto('/bg/');
 
     await page
       .locator('#file')
@@ -74,15 +69,16 @@ test.describe('Internationalization', () => {
     await expect(page.locator('#output')).toContainText('# Heading 1', {
       timeout: 10000,
     });
+    await expect(page.locator('#copy-label')).toHaveText(bg.copyButton);
   });
 
   test("conversion errors are localized, not the library's English", async ({
     page,
   }) => {
-    await page.goto('/de/');
+    await page.goto('/bg/');
     // A .docx name with non-ZIP bytes: the worker throws InvalidFileError.
     await page.locator('#file').setInputFiles({
-      name: 'kaputt.docx',
+      name: 'povreden.docx',
       mimeType:
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       buffer: Buffer.from('not a zip file'),
@@ -90,19 +86,19 @@ test.describe('Internationalization', () => {
 
     const error = page.locator('#error-message');
     await expect(error).toBeVisible({ timeout: 10000 });
-    await expect(error).toHaveText(de.invalidFileError);
+    await expect(error).toHaveText(bg.invalidFileError);
   });
 
   test('password-protected (OLE) files get the localized message', async ({
     page,
   }) => {
-    await page.goto('/de/');
+    await page.goto('/bg/');
     // The OLE/CFB signature marks encrypted .docx and legacy .doc files; the
     // worker throws UnsupportedFileError for it.
     const ole = Buffer.alloc(512);
     Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]).copy(ole);
     await page.locator('#file').setInputFiles({
-      name: 'geschuetzt.docx',
+      name: 'zashtiten.docx',
       mimeType:
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       buffer: ole,
@@ -110,59 +106,27 @@ test.describe('Internationalization', () => {
 
     const error = page.locator('#error-message');
     await expect(error).toBeVisible({ timeout: 10000 });
-    await expect(error).toHaveText(de.protectedFileError);
+    await expect(error).toHaveText(bg.protectedFileError);
   });
 
   test('footer navs carry localized accessible names', async ({ page }) => {
-    await page.goto('/de/');
+    await page.goto('/bg/');
     await expect(
-      page.locator(`nav[aria-label="${de.footer.languagesLabel}"]`),
+      page.locator(`nav[aria-label="${bg.footer.languagesLabel}"]`),
     ).toBeVisible();
     await expect(
-      page.locator(`nav[aria-label="${de.footer.linksLabel}"]`),
+      page.locator(`nav[aria-label="${bg.footer.linksLabel}"]`),
     ).toBeVisible();
   });
 
-  test('legal pages carry no hreflang (English-only)', async ({ page }) => {
+  test('legal pages carry no hreflang', async ({ page }) => {
     await page.goto('/privacy/');
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(
       0,
     );
   });
 
-  test('Vietnamese home renders translated content at /vi/', async ({
-    page,
-  }) => {
-    await page.goto('/vi/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://word2md.com/vi/',
-    );
-    await expect(page.getByText('Câu hỏi thường gặp')).toBeVisible();
-  });
-
-  test('Arabic home renders right-to-left at /ar/', async ({ page }) => {
-    await page.goto('/ar/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.getByText('الأسئلة الشائعة')).toBeVisible();
-
-    // Code stays left-to-right inside the RTL page.
-    await expect(page.locator('pre:has(#output)')).toHaveAttribute(
-      'dir',
-      'ltr',
-    );
-  });
-
-  test('Traditional Chinese home renders at /zh-hant/', async ({ page }) => {
-    await page.goto('/zh-hant/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
-    await expect(page.locator('html')).not.toHaveAttribute('dir', /.*/);
-    await expect(page.getByText('常見問題')).toBeVisible();
-  });
-
-  test('language switcher lists every locale by endonym and marks the current one', async ({
+  test('language nav lists both languages by endonym and marks the current one', async ({
     page,
   }) => {
     await page.goto('/');
@@ -173,30 +137,24 @@ test.describe('Internationalization', () => {
     await expect(switcher.locator('[aria-current="page"]')).toHaveText(
       'English',
     );
-    for (const endonym of [
-      'Bahasa Indonesia',
-      'Tiếng Việt',
-      'Português',
-      'Español',
-      'Deutsch',
-      'Français',
-    ]) {
-      await expect(switcher.getByRole('link', { name: endonym })).toBeVisible();
-    }
+    await switcher.getByRole('link', { name: 'Български' }).click();
+    await expect(page).toHaveURL('/bg/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
+  });
 
-    // Switching navigates to the localized home.
-    await switcher.getByRole('link', { name: 'Tiếng Việt' }).click();
-    await expect(page).toHaveURL('/vi/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+  test('the header links to the other language', async ({ page }) => {
+    await page.goto('/bg/');
+    await page.locator('header').getByRole('link', { name: 'English' }).click();
+    await expect(page).toHaveURL('/');
   });
 
   test('localized pages advertise their own URL and social card', async ({
     page,
   }) => {
-    await page.goto('/de/');
+    await page.goto('/bg/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      'https://word2md.com/og/de.png',
+      `${SITE}/og/bg.png`,
     );
     const jsonLd = JSON.parse(
       (await page
@@ -206,9 +164,9 @@ test.describe('Internationalization', () => {
     const app = jsonLd['@graph'].find(
       (n: { '@type': string }) => n['@type'] === 'WebApplication',
     );
-    expect(app.url).toBe('https://word2md.com/de/');
-    expect(app.image).toBe('https://word2md.com/og/de.png');
-    expect(app.inLanguage).toBe('de');
+    expect(app.url).toBe(`${SITE}/bg/`);
+    expect(app.image).toBe(`${SITE}/og/bg.png`);
+    expect(app.inLanguage).toBe('bg');
   });
 
   test('only localized pages record a language choice in the cookie', async ({
@@ -222,9 +180,9 @@ test.describe('Internationalization', () => {
       (await context.cookies()).find((c) => c.name === 'lang'),
     ).toBeUndefined();
 
-    await page.goto('/de/');
+    await page.goto('/bg/');
     expect(
       (await context.cookies()).find((c) => c.name === 'lang')?.value,
-    ).toBe('de');
+    ).toBe('bg');
   });
 });

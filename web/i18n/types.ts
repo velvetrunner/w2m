@@ -16,18 +16,10 @@ interface Step {
 
 export interface UIStrings {
   // Hero
-  eyebrow: string;
-  /** Plain-language tagline under the wordmark (kept literal so it translates cleanly). */
+  /** The page's <h1>, e.g. "Word to Markdown". */
+  heading: string;
+  /** Plain-language line under the heading (kept literal so it translates cleanly). */
   tagline: string;
-  /**
-   * Lineage line ("Converting docs since 2014"): how long the tool has existed, stated plainly
-   * rather than as a trust claim. The "2014" year is a literal, not translated.
-   */
-  trustBadge: string;
-
-  // Visual flow (alt text for the .docx → .md glyph row)
-  flowFromAlt: string;
-  flowToAlt: string;
 
   // Converter
   dropzoneTitle: string;
@@ -119,9 +111,10 @@ export interface UIStrings {
   panelConfluence: string;
   panelPreview: string;
 
-  // How it works — exactly three steps are expected (paired with the step icons
+  // How it works — heading, then exactly three steps are expected (paired with the step icons
   // in Home.astro by index). Typed as an array rather than a 3-tuple so the
   // per-locale JSON dictionaries type-check cleanly when imported.
+  stepsHeading: string;
   steps: Step[];
 
   // "What gets converted" reference table. Row labels are translated; the
@@ -132,24 +125,17 @@ export interface UIStrings {
   conversionColOutput: string;
   conversionRows: string[];
 
-  // Command-line / open-source callout
-  cliHeading: string;
-  cliBody: string;
-  cliCta: string;
-  /** Callout pointing to md2word.app, the Markdown-to-Word sibling. */
-  reverseHeading: string;
-  reverseBody: string;
-  reverseCta: string;
-
   // FAQ
   faqHeading: string;
   faqs: FaqEntry[];
 
   // Footer
   footer: {
-    feedback: string;
-    source: string;
-    donate: string;
+    /**
+     * Credit for the upstream project. `{project}` and `{author}` are
+     * replaced with links (see Layout.astro); keep both placeholders.
+     */
+    credit: string;
     terms: string;
     privacy: string;
     /** Accessible name for the footer's language-switcher <nav>. */
@@ -157,7 +143,6 @@ export interface UIStrings {
     /** Accessible name for the footer's site-links <nav>. */
     linksLabel: string;
   };
-  footerTagline: string;
   homeAria: string;
 
   // <head> / SEO
@@ -207,19 +192,4 @@ export interface UIStrings {
    * root when the Worker suggests this locale (see LanguageSuggestion.astro).
    */
   suggestLanguage: string;
-
-  // Open & Async promo. `card.*` is the standalone sponsor card (Promo.astro);
-  // `resultsLead`/`resultsCta` are the lighter, contextual pitch shown in the
-  // post-conversion results pane (Converter.astro). The book title "Open &
-  // Async" stays literal in the markup; only the surrounding copy is translated.
-  // `card.body` contains a literal <strong> wrapping the title and is rendered
-  // with set:html.
-  promo: {
-    label: string;
-    body: string;
-    cta: string;
-    coverAlt: string;
-    resultsLead: string;
-    resultsCta: string;
-  };
 }

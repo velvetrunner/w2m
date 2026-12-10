@@ -16,12 +16,6 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The offline service worker (written at build by web/pwa/service-worker.ts).
-# Browsers already revalidate it on update checks; no-cache makes sure every
-# CDN and proxy does too, so a fix or the kill switch reaches users quickly.
-/sw.js
-  Cache-Control: no-cache
-
 # The Markdown twins and llms.txt files are UTF-8 with non-ASCII text, but
 # Static Assets labels them by extension alone, without a charset. RFC 7763
 # requires one on text/markdown, and browsers read unlabeled text/plain as

@@ -4,15 +4,11 @@
 // logic in src/index.ts and web/scripts/converter/ — keep them in sync with
 // those modules.
 import { useTranslations } from '../../i18n';
-import { showPromo } from '../../promo';
 
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section
-  class="reveal mx-auto mt-10 max-w-2xl [--reveal-delay:.24s]"
-  aria-label={t.convertSectionAria}
->
+<section class="sheet mt-10 p-3 sm:p-4" aria-label={t.convertSectionAria}>
   {/* Polite live region: a successful conversion announces here for screen
        readers (the results reveal is otherwise silent). */}
   <div id="sr-status" role="status" class="sr-only"></div>
@@ -56,19 +52,19 @@ const t = useTranslations(Astro.currentLocale);
     <label
       for="file"
       id="dropzone"
-      class="dropzone group flex cursor-pointer flex-col items-center rounded-2xl px-6 py-14 text-center backdrop-blur-sm"
+      class="dropzone group flex cursor-pointer flex-col items-center px-6 py-12 text-center sm:py-16"
     >
       <span
-        class="dropzone-icon mb-5 inline-flex h-14 w-14 items-center justify-center rounded-full border border-chartreuse/40 bg-chartreuse/10 text-chartreuse-deep transition-transform dark:text-chartreuse"
+        class="dropzone-icon mb-4 inline-flex h-12 w-12 items-center justify-center"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
+          width="32"
+          height="32"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          stroke-width="1.75"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
@@ -86,7 +82,7 @@ const t = useTranslations(Astro.currentLocale);
            it. The touch title is also the file input's accessible name on
            every device: a screen reader user chooses rather than drops. */}
       <span
-        class="font-display text-xl font-medium text-navy dark:text-snow"
+        class="font-display text-[2rem] leading-tight font-bold text-ink"
       >
         <span class="pointer-coarse:hidden">{t.dropzoneTitle}</span>
         <span id="dropzone-title" class="hidden pointer-coarse:inline"
@@ -94,10 +90,10 @@ const t = useTranslations(Astro.currentLocale);
         >
       </span>
       <span
-        class="mt-1.5 text-sm text-navy-soft pointer-coarse:hidden dark:text-mist"
+        class="mt-1 text-graphite pointer-coarse:hidden"
       >
         {t.dropzoneBrowsePrefix}<span
-          class="font-medium text-chartreuse-deep underline decoration-2 underline-offset-2 dark:text-chartreuse"
+          class="font-semibold text-ink underline decoration-markup decoration-2 underline-offset-3"
           >{t.dropzoneBrowseLink}</span
         >
       </span>
@@ -106,7 +102,7 @@ const t = useTranslations(Astro.currentLocale);
            hero above. Also states the browser's size limit up front. */}
       <span
         id="dropzone-note"
-        class="mt-5 block max-w-xs font-mono text-[0.72rem] tracking-wide text-balance text-navy-soft sm:max-w-none rtl:font-sans rtl:tracking-normal dark:text-mist"
+        class="mt-5 block max-w-xs text-[0.9rem] text-balance text-graphite sm:max-w-none"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -118,7 +114,7 @@ const t = useTranslations(Astro.currentLocale);
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="me-1.5 inline-block align-[-2px] text-chartreuse-deep dark:text-chartreuse"
+          class="me-1.5 inline-block align-[-2px] text-markup"
           aria-hidden="true"
         >
           <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
@@ -147,12 +143,12 @@ const t = useTranslations(Astro.currentLocale);
     <p
       id="batch-progress"
       aria-hidden="true"
-      class="mt-3 hidden text-center font-mono text-[0.72rem] tracking-wide rtl:font-sans rtl:tracking-normal text-navy-soft dark:text-mist"
+      class="mt-3 hidden text-center text-[0.9rem] text-graphite"
     >
     </p>
 
     <p
-      class="mt-4 text-center font-mono text-[0.72rem] tracking-wide rtl:font-sans rtl:tracking-normal text-navy-soft dark:text-mist"
+      class="mt-3 mb-1 text-center text-[0.9rem] text-graphite"
     >
       {t.googleDocHint}
     </p>
@@ -168,7 +164,7 @@ const t = useTranslations(Astro.currentLocale);
       <ul
         id="batch-list"
         aria-label={t.batchListLabel}
-        class="divide-y divide-rule-light overflow-hidden rounded-xl border border-rule-light bg-paper-card/70 dark:divide-rule-dark dark:border-rule-dark dark:bg-ink-card/70"
+        class="divide-y divide-rule overflow-hidden rounded border border-rule"
       >
       </ul>
       <div
@@ -218,7 +214,7 @@ const t = useTranslations(Astro.currentLocale);
         </button>
         <p
           id="batch-note"
-          class="hidden max-w-prose text-center text-sm leading-relaxed text-navy-soft sm:text-start dark:text-mist"
+          class="hidden max-w-prose text-center text-[0.9rem] leading-relaxed text-graphite sm:text-start"
         >
         </p>
       </div>
@@ -228,15 +224,15 @@ const t = useTranslations(Astro.currentLocale);
          wrapped mid-word ("dropped-" / "content.docx") beside four buttons. */}
     <div
       id="result-head"
-      class="mt-4 flex flex-col items-center gap-3 sm:items-start"
+      class="mt-2 flex flex-col items-center gap-3 px-1 sm:items-start"
     >
       <h2
         id="result-heading"
-        class="max-w-full text-center font-display text-lg font-medium text-navy sm:text-start dark:text-snow"
+        class="max-w-full text-center font-display text-[1.75rem] leading-tight font-bold text-ink sm:text-start"
       >
         {t.convertedLabel}{' '}<bdi
           id="filename"
-          class="fresh-mark font-mono text-base break-all text-chartreuse-deep dark:text-chartreuse"
+          class="fresh-mark font-sans text-[0.8em] font-semibold break-all text-graphite"
         ></bdi>
       </h2>
       <div class="flex flex-wrap items-center justify-center gap-2">
@@ -392,7 +388,7 @@ const t = useTranslations(Astro.currentLocale);
         id="images-note"
         data-markdown={t.imagesNote}
         data-confluence={t.confluenceImagesNote}
-        class="hidden max-w-prose text-center text-sm leading-relaxed text-navy-soft sm:text-start dark:text-mist"
+        class="hidden max-w-prose text-center text-[0.9rem] leading-relaxed text-graphite sm:text-start"
       >
         {t.imagesNote}
       </p>
@@ -403,7 +399,7 @@ const t = useTranslations(Astro.currentLocale);
            web/scripts/converter/format.ts. */}
       <div class="flex flex-col items-center gap-1 sm:items-start">
         <label
-          class="inline-flex cursor-pointer items-center gap-2 text-sm text-navy-soft dark:text-mist"
+          class="inline-flex cursor-pointer items-center gap-2 text-[0.95rem] text-graphite"
         >
           <input
             type="checkbox"
@@ -415,13 +411,13 @@ const t = useTranslations(Astro.currentLocale);
             data-download-confluence={t.downloadTxtButton}
             data-panel-markdown={t.panelMarkdown}
             data-panel-confluence={t.panelConfluence}
-            class="h-4 w-4 cursor-pointer accent-chartreuse-deep dark:accent-chartreuse"
+            class="h-4 w-4 cursor-pointer accent-markup"
           />
           {t.confluenceToggle}
         </label>
         <p
           id="confluence-hint"
-          class="hidden max-w-prose text-center text-xs leading-relaxed text-navy-soft sm:text-start dark:text-mist"
+          class="hidden max-w-prose text-center text-[0.85rem] leading-relaxed text-graphite sm:text-start"
         >
           {t.confluenceHint}
         </p>
@@ -434,30 +430,28 @@ const t = useTranslations(Astro.currentLocale);
            see .md-panel in global.css and replayClass() in
            web/scripts/converter/dom.ts. */}
       <div
-        class="md-panel relative overflow-hidden rounded-xl border border-rule-light bg-paper-card dark:border-rule-dark dark:bg-ink-card"
+        class="md-panel relative overflow-hidden rounded border border-rule bg-sheet"
       >
         <div
-          class="flex items-center gap-2 border-b border-rule-light px-4 py-2 dark:border-rule-dark"
+          class="flex items-center gap-2 border-b border-rule px-4 py-2"
         >
-          <span class="md-dot h-2.5 w-2.5 rounded-full bg-chartreuse"></span>
-          <span
-            class="font-mono text-xs font-medium tracking-wide rtl:font-sans rtl:tracking-normal text-navy-soft uppercase dark:text-mist"
+                    <span
+            class="text-[0.9rem] font-semibold text-graphite"
             id="output-label">{t.panelMarkdown}</span
           >
         </div>
         <pre
-          class="max-h-[28rem] overflow-auto whitespace-pre-wrap [overflow-wrap:anywhere] px-4 py-3 text-start" dir="ltr" tabindex="0" data-select-all><code id="output" class="font-mono text-[0.82rem] leading-relaxed text-navy dark:text-snow"></code></pre>
+          class="max-h-[28rem] overflow-auto whitespace-pre-wrap [overflow-wrap:anywhere] px-4 py-3 text-start" dir="ltr" tabindex="0" data-select-all><code id="output" class="font-mono text-[0.82rem] leading-relaxed text-ink"></code></pre>
       </div>
 
       <div
-        class="overflow-hidden rounded-xl border border-rule-light bg-paper-card dark:border-rule-dark dark:bg-ink-card"
+        class="overflow-hidden rounded border border-rule bg-sheet"
       >
         <div
-          class="flex items-center gap-2 border-b border-rule-light px-4 py-2 dark:border-rule-dark"
+          class="flex items-center gap-2 border-b border-rule px-4 py-2"
         >
-          <span class="h-2.5 w-2.5 rounded-full bg-navy-soft dark:bg-mist"></span>
-          <span
-            class="font-mono text-xs font-medium tracking-wide rtl:font-sans rtl:tracking-normal text-navy-soft uppercase dark:text-mist"
+                    <span
+            class="text-[0.9rem] font-semibold text-graphite"
             >{t.panelPreview}</span
           >
         </div>
@@ -472,28 +466,5 @@ const t = useTranslations(Astro.currentLocale);
       </div>
     </div>
 
-    {/* Contextual Open & Async pitch after a successful conversion. It is the
-         only ask on the results screen (src/index.ts hides the standalone
-         Promo card on success), but it stays quiet: a hairline row with a text
-         link after the output, so the filled accent belongs to Copy, the next
-         conversion action. utm_campaign=results tells this placement apart
-         from the card.
-         Left out when the build turns the plug off (web/promo.ts). */}
-    {showPromo && (
-      <aside
-        class="mt-6 flex flex-col gap-1.5 rounded-xl border border-rule-light px-4 py-3 text-start text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 dark:border-rule-dark"
-      >
-        <p class="leading-relaxed text-navy-soft dark:text-mist">
-          {t.promo.resultsLead}
-        </p>
-        <a
-          href="https://open-and-async.com/?utm_source=word2md&utm_medium=referral&utm_campaign=results"
-          class="inline-flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap text-chartreuse-deep underline decoration-chartreuse/50 decoration-2 underline-offset-4 transition-colors hover:decoration-chartreuse dark:text-chartreuse"
-        >
-          {t.promo.resultsCta}
-          <span aria-hidden="true" class="rtl:-scale-x-100">&rarr;</span>
-        </a>
-      </aside>
-    )}
   </div>
 </section>

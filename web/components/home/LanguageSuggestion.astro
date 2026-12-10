@@ -39,7 +39,7 @@ const suggestions = Object.fromEntries(
 <template id="lang-suggest">
   <aside
     aria-labelledby="lang-suggest-link"
-    class="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-xl border border-rule-light bg-paper-card px-4 py-3 text-sm text-navy shadow-lg dark:border-rule-dark dark:bg-ink-card dark:text-snow"
+    class="sheet fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 px-4 py-3 text-[0.95rem] text-ink"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -51,7 +51,7 @@ const suggestions = Object.fromEntries(
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="shrink-0 text-chartreuse-deep dark:text-chartreuse"
+      class="shrink-0 text-markup"
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="10"></circle>
@@ -63,14 +63,14 @@ const suggestions = Object.fromEntries(
     <a
       id="lang-suggest-link"
       href="/"
-      class="flex-1 font-medium underline decoration-chartreuse decoration-2 underline-offset-4 hover:text-chartreuse-deep dark:hover:text-chartreuse"
+      class="text-link flex-1 font-semibold"
       ><span data-text>…</span>
-      <span aria-hidden="true" class="ms-1 inline-block rtl:-scale-x-100">&rarr;</span></a
+</a
     >
     <button
       type="button"
       aria-label="Dismiss"
-      class="shrink-0 rounded p-1 text-navy-soft hover:text-navy dark:text-mist dark:hover:text-white"
+      class="shrink-0 rounded p-1 text-graphite hover:text-ink"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

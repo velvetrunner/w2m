@@ -2,64 +2,33 @@
   // Cloudflare Workers (Static Assets) config. `wrangler deploy` builds a Worker
   // that serves the static Astro output in ./dist through the ASSETS binding.
   // `run_worker_first` runs worker/index.js (instead of serving an asset) for the
-  // listed routes: "/" applies the Accept-Language redirect (or tags the page
-  // with a language suggestion), every page with a Markdown twin answers
-  // `Accept: text/markdown` with it (keep this list in step with
-  // web/agent/markdown.ts; src/__tests__/agent-markdown.test.ts checks), and
-  // "/api/event" is the anonymous conversion counter. Every other path is served directly from
-  // assets. `name` matches the Cloudflare project created from the repo.
-  "name": "word-to-markdown-js",
+  // listed routes: "/" applies the Accept-Language redirect to /bg/ (or tags
+  // the page with a language suggestion), and every page with a Markdown twin
+  // answers `Accept: text/markdown` with it (keep this list in step with
+  // web/agent/markdown.ts; src/__tests__/agent-markdown.test.ts checks). Every
+  // other path is served directly from assets.
+  "name": "w2m",
   "compatibility_date": "2026-06-01",
-  // The site lives only at word2md.com. The *.workers.dev route was for
-  // verification before the DNS cutover; left on, it serves a full mirror that
-  // skips the zone's rules and Web Analytics. Set here because a dashboard
-  // toggle is re-enabled by the next deploy. Preview URLs stay on so each PR's
-  // Workers Builds preview runs the real Worker before production; disabling
-  // workers.dev doesn't disable them.
+  // The site lives only at w2m.ivan.place. Left on, the *.workers.dev route
+  // would serve a full mirror that skips the zone's rules. Set here because a
+  // dashboard toggle is re-enabled by the next deploy. Preview URLs stay on so
+  // each branch's Workers Builds preview runs the real Worker before production.
   // https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
   "workers_dev": false,
   "preview_urls": true,
-  // The word2md.com custom domain, declared so it lives with the Worker: a
-  // redeploy (or a move to another Cloudflare account) recreates it instead of
-  // depending on a dashboard setting. Keeping an existing custom domain needs
-  // no extra token permission (Workers Routes Write is only for changes).
-  "routes": [{ "pattern": "word2md.com", "custom_domain": true }],
+  // The custom domain, declared so it lives with the Worker: a redeploy (or a
+  // move to another Cloudflare account) recreates it instead of depending on a
+  // dashboard setting. The ivan.place zone must be on the same Cloudflare
+  // account; the first deploy creates the DNS record and certificate.
+  "routes": [{ "pattern": "w2m.ivan.place", "custom_domain": true }],
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/",
-      "/google-docs-to-markdown/",
-      "/docx-to-markdown-for-llms/",
-      "/developers/",
-      "/privacy/",
-      "/terms/",
-      "/api/event",
-    ],
+    "run_worker_first": ["/", "/privacy/", "/terms/"],
     // Unknown paths get dist/404.html with a 404 status instead of a bare
     // Cloudflare error page.
     "not_found_handling": "404-page",
-  },
-  // Workers Analytics Engine dataset backing the conversion counter. The Worker
-  // writes one fire-and-forget data point per conversion (no content, filename,
-  // size, IP, or per-user id): blob1 'convert', blob2 the outcome, blob3 the
-  // page's locale, blob4 how it started (drop, paste, batch, webmcp), blob5
-  // the error kind ('none' on success). Query via the SQL API, weighting by
-  // _sample_interval in case Analytics Engine samples:
-  //   SELECT SUM(_sample_interval * double1) FROM word2md_events WHERE blob1 = 'convert'
-  //   SELECT blob4, SUM(_sample_interval * double1) FROM word2md_events WHERE blob1 = 'convert' GROUP BY blob4
-  //   SELECT blob5, SUM(_sample_interval * double1) FROM word2md_events WHERE blob1 = 'convert' AND blob2 = 'error' GROUP BY blob5
-  "analytics_engine_datasets": [
-    { "binding": "EVENTS", "dataset": "word2md_events" },
-  ],
-  // Worker Previews (`wrangler preview`, run by Workers Builds for every
-  // non-main branch) need their own bindings. Previews write to a separate
-  // dataset so beacons from preview pages never count in production totals.
-  "previews": {
-    "analytics_engine_datasets": [
-      { "binding": "EVENTS", "dataset": "word2md_events_preview" },
-    ],
   },
   // Real-time issue detection: groups uncaught exceptions, 5xx responses, and
   // console.error() calls into Issues in the dashboard. Set here because a

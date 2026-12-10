@@ -7,17 +7,15 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import checks from '@nuasite/checks';
 import { defaultLocale, localeMeta, locales } from './web/i18n/locales.ts';
-import serviceWorker from './web/pwa/service-worker.ts';
 
-// The site is deployed to Cloudflare Workers (Static Assets), migrated from
-// GitHub Pages, at the custom domain word2md.com, which serves from the root, so
-// `base` stays `/`. Output stays `static` (no SSR adapter); the only edge logic
+// The site is deployed to Cloudflare Workers (Static Assets) at the custom
+// domain w2m.ivan.place, which serves from the root, so `base` stays `/`. Output stays `static` (no SSR adapter); the only edge logic
 // is worker/index.js, which locale-redirects "/". See docs/cloudflare-migration.md.
 //
 // Astro owns `web/` (srcDir) so it never collides with `src/`, which is
 // owned exclusively by `tsc` for the library, CLI, and server.
 export default defineConfig({
-  site: 'https://word2md.com',
+  site: 'https://w2m.ivan.place',
   base: '/',
   srcDir: './web',
   outDir: './dist',
@@ -40,13 +38,9 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   // Content-Security-Policy, emitted per page as a <meta http-equiv> tag with
   // hashes for Astro's inline scripts and styles. "Nothing is uploaded" is a
-  // promise: connect-src is limited to the same origin (the /api/event
-  // counter) plus Cloudflare Web Analytics, which the privacy policy discloses
-  // and which Cloudflare injects at the edge (beacon script from
-  // static.cloudflareinsights.com, reporting to cloudflareinsights.com) — so
-  // it never appears in dist/ and local tests can't see it. `'self'` in
-  // script-src covers the code-split /_astro/ chunks, the module Web Worker,
-  // and Cloudflare's same-origin edge-injected /.webmcp/bridge.js. Style *attributes* are
+  // promise: connect-src is limited to the same origin, and this fork loads no
+  // analytics. `'self'` in script-src covers the code-split /_astro/ chunks
+  // and the module Web Worker. Style *attributes* are
   // blocked once hashes are present, so markup must not use style="…".
   // frame-ancestors can't be set from a <meta> tag; it's in public/_headers.
   // Shiki highlights with inline style attributes, which the CSP blocks, and
@@ -58,22 +52,19 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data: blob:",
         "font-src 'self'",
-        "connect-src 'self' https://cloudflareinsights.com",
+        "connect-src 'self'",
         "worker-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
       scriptDirective: {
-        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+        resources: ["'self'"],
       },
       styleDirective: { resources: ["'self'"] },
     },
   },
   integrations: [
-    // Writes dist/sw.js for offline use after a first visit, and is where the
-    // kill switch lands (web/pwa/config.ts).
-    serviceWorker(),
     // Generate sitemap-index.xml / sitemap-0.xml for the pages (uses `site`).
     // The `i18n` block makes the sitemap emit <xhtml:link rel="alternate">
     // hreflang entries per localized page — Astro's top-level i18n config does
@@ -104,46 +95,46 @@ export default defineConfig({
   // We use astro:assets only for the Fonts API, not image optimization, so opt
   // out of the default sharp image service (avoids a hard sharp dependency).
   image: { service: passthroughImageService() },
-  // Self-host the brand fonts via the Astro Fonts API + Fontsource provider.
-  // Fonts are downloaded and served from our own origin at build time — no
-  // runtime third-party request (consistent with "nothing is uploaded").
-  // Each `cssVariable` is consumed by the Tailwind @theme tokens in global.css.
-  //
-  // display: 'swap' always ends on the real font (avoids the refresh-to-refresh
-  // inconsistency `optional` causes when a font misses its budget). The swap is
-  // softened by Astro's auto size-adjust/ascent-override fallback, enabled when
-  // the last `fallbacks` entry is a generic family (serif/sans-serif/monospace).
-  // (Stable top-level `fonts` in Astro 6; was `experimental.fonts` in v5.)
+  // Self-hosted fonts, read from the @fontsource-variable packages in
+  // node_modules at build time (npm provider, remote: false), so builds need
+  // no network and pages make no third-party request. Sofia Sans is by the
+  // Bulgarian foundry Lettersoup and carries Bulgarian Cyrillic forms (picked
+  // by `lang="bg"` through the font's `locl` feature). Each `cssVariable` is
+  // consumed by the Tailwind @theme tokens in global.css. A generic last
+  // fallback turns on Astro's size-adjusted fallback face, softening the swap.
   fonts: [
     {
-      provider: fontProviders.fontsource(),
-      name: 'Fraunces',
-      cssVariable: '--font-fraunces',
-      weights: [400, 500, 600],
-      styles: ['normal', 'italic'],
-      subsets: ['latin', 'latin-ext', 'vietnamese'],
-      fallbacks: ['Georgia', 'serif'],
-      display: 'swap',
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Hanken Grotesk',
-      cssVariable: '--font-hanken',
-      weights: [400, 500, 600, 700],
+      provider: fontProviders.npm({ remote: false }),
+      name: 'Sofia Sans Variable',
+      cssVariable: '--font-sofia',
+      weights: ['1 1000'],
       styles: ['normal'],
-      subsets: ['latin', 'latin-ext', 'vietnamese'],
+      subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
       fallbacks: ['system-ui', 'sans-serif'],
       display: 'swap',
+      options: { package: '@fontsource-variable/sofia-sans' },
     },
     {
-      provider: fontProviders.fontsource(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-jetbrains',
-      weights: [400, 500, 700],
+      provider: fontProviders.npm({ remote: false }),
+      name: 'Sofia Sans Extra Condensed Variable',
+      cssVariable: '--font-sofia-xc',
+      weights: ['1 1000'],
       styles: ['normal'],
-      subsets: ['latin', 'latin-ext', 'vietnamese'],
+      subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+      fallbacks: ['Arial Narrow', 'sans-serif'],
+      display: 'swap',
+      options: { package: '@fontsource-variable/sofia-sans-extra-condensed' },
+    },
+    {
+      provider: fontProviders.npm({ remote: false }),
+      name: 'JetBrains Mono Variable',
+      cssVariable: '--font-jetbrains',
+      weights: ['100 800'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext', 'cyrillic'],
       fallbacks: ['ui-monospace', 'monospace'],
       display: 'swap',
+      options: { package: '@fontsource-variable/jetbrains-mono' },
     },
   ],
   vite: {

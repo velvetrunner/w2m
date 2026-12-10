@@ -1,33 +1,60 @@
 ---
-title: Your privacy — Word to Markdown
-description: How Word to Markdown handles your data — conversion happens entirely in your browser and nothing is ever uploaded.
+title: Privacy | Поверителност
+description: How w2m handles your data. Documents are converted in your browser and never uploaded. Как w2m обработва данните ви.
 ---
 
-# Your privacy
+# Privacy
 
-## Information collected
+**In short:** your documents never leave your device. The conversion runs entirely in your browser, and this site has no analytics or tracking.
 
-_TL;DR:_ This application is entirely client-side. No information ever leaves your computer or is sent to any server during document conversion.
+## Your documents
 
-### Information you provide
+When you drop, choose, or paste a document, it is converted to Markdown by JavaScript running in your browser. The document's contents, its name, and its size are not sent to any server, stored, or logged.
 
-When you upload a document, it is processed entirely within your browser using JavaScript. The document contents are never transmitted to any server or third party. All conversion happens locally on your device.
+## What the site itself receives
 
-### Information collected automatically
+The site is served by [Cloudflare](https://www.cloudflare.com/privacypolicy/). Like any web host, Cloudflare receives the technical data that comes with every request for a page (such as your IP address and browser type) in order to deliver it and protect the site from abuse. This site adds no analytics, counters, advertising, or third-party scripts.
 
-- **On word2md.com:** This site uses privacy-centric [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to collect anonymous usage statistics. Cloudflare Analytics is privacy-first and does not track individual users or use cookies.
-- **On word2md.com:** When a conversion finishes, the site records a single anonymous count — whether it succeeded, the page's language, and how the conversion started (a dropped file, a paste, a batch, or an AI agent using the page's WebMCP tool), and, if it failed, which kind of error it was (for example, not a Word file) — so we can answer one simple question: _is anyone still using this, and is it worth continuing to maintain and improve?_ This is **not** used to track or profile you. It contains **no document content, no filename, no file size, and nothing that identifies you or your device** — only that a conversion happened. Only conversions the site attempts are counted, so a file it turns away before converting (such as a legacy .doc) isn't. Your document still never leaves your browser.
-- **When self-hosted:** No analytics or tracking of any kind are included when you run the application locally or self-host it (the conversion count is sent only on word2md.com).
+## Cookies
 
-### How information is used
+The site sets two small cookies, and only to remember a choice:
 
-- Documents you upload are converted to Markdown entirely on your device and never leave your computer.
-- Anonymous usage statistics (when using word2md.com) help understand general site usage patterns without identifying individual users.
+- `lang` remembers the language you chose, so you aren't redirected again.
+- `hint` remembers that you dismissed the "also available in Bulgarian" suggestion.
 
-### How information is shared
+Neither identifies you or is shared with anyone.
 
-Your documents and personal information are never shared because they never leave your device. Only anonymous, aggregated usage statistics are collected when using word2md.com.
+## Source code
 
-### A note on security
+w2m is based on the open-source [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js) project, so you can check exactly what the converter does.
 
-This application runs entirely in your browser for maximum privacy and security. All document processing happens locally on your device using JavaScript. If you'd like to understand exactly what's happening, you can [view the complete source code](https://github.com/benbalter/word-to-markdown-js). For additional privacy, you can always [run the application locally](https://github.com/benbalter/word-to-markdown-js#running-locally) or [self-host it](https://github.com/benbalter/word-to-markdown-js#self-hosting) without any analytics.
+---
+
+<div lang="bg">
+
+## Поверителност (на български)
+
+**Накратко:** документите ти не напускат устройството ти. Преобразуването става изцяло в браузъра, а сайтът няма анализи или проследяване.
+
+### Документите ти
+
+Когато пуснеш, избереш или поставиш документ, той се преобразува в Markdown от JavaScript, който работи в браузъра ти. Съдържанието на документа, името и размерът му не се изпращат към сървър, не се съхраняват и не се записват.
+
+### Какво получава самият сайт
+
+Сайтът се обслужва от [Cloudflare](https://www.cloudflare.com/privacypolicy/). Както всеки хостинг, Cloudflare получава техническите данни, които идват с всяка заявка за страница (например IP адрес и вид браузър), за да я достави и да защити сайта от злоупотреби. Сайтът не добавя анализи, броячи, реклами или скриптове на трети страни.
+
+### Бисквитки
+
+Сайтът записва две малки бисквитки и само за да запомни избор:
+
+- `lang` запомня избрания от теб език, за да не бъдеш пренасочван отново.
+- `hint` запомня, че си затворил предложението за друг език.
+
+Нито една от тях не те идентифицира и не се споделя с никого.
+
+### Изходен код
+
+w2m е изграден върху проекта с отворен код [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js), така че можеш да провериш какво точно прави конверторът.
+
+</div>

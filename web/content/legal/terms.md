@@ -1,22 +1,30 @@
 ---
-title: Terms of Use — Word to Markdown
-description: The terms governing your use of the Word to Markdown converter — provided as-is, without warranty.
+title: Terms | Условия
+description: Terms of use for w2m, the Word to Markdown converter. Условия за ползване на w2m.
 ---
 
-# Terms of Use
+# Terms of use
 
-_TL;DR:_ This service is provided for your convenience, without any warranty of any kind. In an ideal world, if you use common sense, it will convert your document securely and privately, and this site will try its best, but make no guarantees whatsoever.
+w2m is a free tool that converts Word (.docx) documents to Markdown in your browser. By using it you agree to these terms.
 
-Like any other website, your use of this service is subject to these terms, meaning if you use the service, you agree to be bound by these terms. That also means, that if you _do not_ agree with all of the terms here, you may not use the service.
+- **As is.** The service is provided "as is", without warranty of any kind. Conversions can be incomplete or inaccurate, so check the result before you rely on it.
+- **Your content.** You keep all rights to the documents you convert. Only convert documents you are allowed to use.
+- **No liability.** To the extent the law allows, the operator of this site is not liable for any loss or damage that comes from using it.
+- **Open source.** The converter is based on [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js) by Ben Balter, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- **Changes.** These terms may change. The version on this page is the one that applies.
 
-Assuming, "You" are the person uploading a document to be converted (your "Content"), and "the Service" is the website you are currently on to convert your Content, specifically:
+---
 
-- Don't use this Service for anything illegal. Don't try to hack or overburden the Service. Don't use it to harm others.
-- You may not use this Service if you are under 13 years old. Explain to your parents what Markdown is and have them use the Service on your behalf.
-- The Content you upload to be converted is your Content and you are responsible for it and any harm that it may cause to yourself or others.
-- The Service doesn't claim any ownership in the original Content or Markdown conversion. You, however, do claim that you have a right to possess and convert the Content. If you don't, don't use this service to convert it. If Content you upload infringes on the rights of others, that's on you.
-- The Service does not review your Content nor the Content of others, nor does it endorse any Content uploaded or converted. You're responsible for ensuring the Content or converted Content doesn't harm your computer (or anyone else's).
-- You use this Service at your own risk and it might break or cease to exist at any time.
-- If you'd like to know how your information is used and stored, read [more about your privacy](/privacy/).
+<div lang="bg">
 
-**This Service is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, or non-infringement. In no event shall the owners, maintainers, or copyright holders be liable for any claim, damages, or other liability, whether in action of tort, contract, or otherwise, arising from, out of, or in connection with the service or its use.**
+## Условия за ползване (на български)
+
+w2m е безплатен инструмент, който преобразува документи от Word (.docx) в Markdown в браузъра ти. Като го използваш, приемаш тези условия.
+
+- **Както е.** Услугата се предоставя „както е“, без каквито и да е гаранции. Преобразуването може да е непълно или неточно, затова провери резултата, преди да разчиташ на него.
+- **Твоето съдържание.** Запазваш всички права върху документите, които преобразуваш. Преобразувай само документи, които имаш право да използваш.
+- **Без отговорност.** Доколкото законът позволява, операторът на сайта не носи отговорност за загуби или щети, произтичащи от използването му.
+- **Отворен код.** Конверторът е изграден върху [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js) на Ben Balter под [лиценз Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- **Промени.** Условията може да се променят. Важи версията на тази страница.
+
+</div>

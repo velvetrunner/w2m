@@ -62,7 +62,9 @@ test.describe('Word to Markdown Web Interface', () => {
     await expect(input).toHaveAccessibleDescription(/never uploaded/);
     // With a mouse, the visible title invites a drop.
     await expect(page.getByText('Drop your .docx here')).toBeVisible();
-    await expect(page.getByText('click to choose a file')).toBeVisible();
+    await expect(
+      page.getByText('choose a file', { exact: true }),
+    ).toBeVisible();
   });
 
   test('should display the main page with upload form', async ({ page }) => {
@@ -164,11 +166,11 @@ test.describe('Word to Markdown Web Interface', () => {
   test('hides the explainer sections under a result, and restores them', async ({
     page,
   }) => {
-    // Everything below the converter: the conversion table, the CLI callout
-    // and the FAQ. A finished result shows only the result.
+    // Everything below the converter: the steps, the conversion table and
+    // the FAQ. A finished result shows only the result.
     const sections = [
+      page.getByRole('heading', { name: 'How it works' }),
       page.getByRole('heading', { name: 'What gets converted' }),
-      page.getByRole('heading', { name: 'Prefer the command line?' }),
       page.getByRole('heading', { name: 'Frequently asked questions' }),
     ];
     for (const section of sections) await expect(section).toBeVisible();
@@ -1199,18 +1201,14 @@ test.describe('Word to Markdown Web Interface', () => {
 
   test('should have working navigation links', async ({ page }) => {
     // Check that navigation links are present and have correct hrefs
-    await expect(page.locator('a[href*="CONTRIBUTING.md"]')).toBeVisible();
+    // The upstream project is credited in the footer.
     await expect(
       page.locator(
-        'a[href="https://github.com/benbalter/word-to-markdown-js"]',
+        'footer a[href="https://github.com/benbalter/word-to-markdown-js"]',
       ),
-    ).toBeVisible();
-    await expect(
-      page.locator('a[href*="patreon.com/benbalter"]'),
     ).toBeVisible();
     await expect(page.locator('a[href="/terms/"]')).toBeVisible();
     await expect(page.locator('a[href="/privacy/"]')).toBeVisible();
-    await expect(page.locator('a[href*="ben.balter.com"]')).toBeVisible();
   });
 
   test('should be responsive and work on mobile viewport', async ({ page }) => {

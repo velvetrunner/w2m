@@ -21,8 +21,8 @@ test.describe('404 page', () => {
     ).toHaveAttribute('href', '/');
     await expect(
       page.locator('nav[aria-label="Language"]').getByRole('link', {
-        name: 'Deutsch',
+        name: 'Български',
       }),
-    ).toHaveAttribute('href', '/de/');
+    ).toHaveAttribute('href', '/bg/');
   });
 });

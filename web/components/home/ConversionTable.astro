@@ -1,5 +1,5 @@
 ---
-// "What gets converted" reference table. The Markdown-output column is universal
+// "What gets converted" reference table. The Markdown column is universal
 // syntax, so it stays literal (in conversion-outputs.ts, shared with the
 // Markdown twin of the home page) and pairs with t.conversionRows by index.
 import { useTranslations } from '../../i18n';
@@ -8,46 +8,38 @@ import { conversionOutputs } from './conversion-outputs';
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section class="mx-auto mt-20 max-w-2xl">
+<section class="mt-24" aria-labelledby="conversion-heading">
   <h2
-    class="text-center font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl dark:text-snow"
+    id="conversion-heading"
+    class="md-heading font-display text-[2.75rem] leading-none font-bold text-ink"
+    data-mark="##"
   >
     {t.conversionHeading}
   </h2>
-  <div
-    class="mt-8 overflow-hidden rounded-xl border border-rule-light dark:border-rule-dark"
-  >
-    <table class="w-full border-collapse text-start text-sm">
-      <thead>
-        <tr
-          class="border-b border-rule-light bg-paper-card/60 dark:border-rule-dark dark:bg-ink-card/50"
-        >
-          <th
-            scope="col"
-            class="px-5 py-3 font-display font-medium text-navy dark:text-snow"
-            >{t.conversionColElement}</th
-          >
-          <th
-            scope="col"
-            class="px-5 py-3 font-display font-medium text-navy dark:text-snow"
-            >{t.conversionColOutput}</th
-          >
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-rule-light dark:divide-rule-dark">
-        {
-          t.conversionRows.map((row, i) => (
-            <tr>
-              <td class="px-5 py-3 text-navy-soft dark:text-mist">{row}</td>
-              <td class="px-5 py-3">
-                <code dir="ltr" class="font-mono text-[0.82rem] text-chartreuse-deep dark:text-chartreuse">
-                  {conversionOutputs[i]}
-                </code>
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </div>
+  <table class="mt-8 w-full max-w-[44rem] border-collapse text-start">
+    <thead>
+      <tr class="border-b-2 border-ink">
+        <th scope="col" class="py-2 pe-4 text-start text-[0.95rem] font-semibold text-graphite">
+          {t.conversionColElement}
+        </th>
+        <th scope="col" class="py-2 text-start text-[0.95rem] font-semibold text-graphite">
+          {t.conversionColOutput}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        t.conversionRows.map((row, i) => (
+          <tr class="border-b border-rule">
+            <td class="py-2.5 pe-4 text-ink">{row}</td>
+            <td class="py-2.5">
+              <code dir="ltr" class="font-mono text-[0.9rem] text-markup">
+                {conversionOutputs[i]}
+              </code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
 </section>

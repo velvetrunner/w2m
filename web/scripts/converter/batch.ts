@@ -79,7 +79,7 @@ export function renderBatchList(
 
       if (entry.markdown === undefined) {
         item.className = 'px-4 py-2.5 text-start';
-        name.className += ' block text-navy-soft dark:text-mist';
+        name.className += ' block text-graphite';
         const reason = document.createElement('p');
         reason.className = 'mt-0.5 text-sm text-red-800 dark:text-red-200';
         reason.textContent = entry.error ?? uiString('errorGeneric');
@@ -92,7 +92,7 @@ export function renderBatchList(
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', 'false');
       button.className =
-        'flex w-full items-center gap-3 px-4 py-2.5 text-start text-navy transition-colors hover:bg-chartreuse/10 aria-pressed:bg-chartreuse/10 aria-pressed:font-medium aria-pressed:text-chartreuse-deep dark:text-snow dark:aria-pressed:text-chartreuse';
+        'flex w-full items-center gap-3 px-4 py-2.5 text-start text-ink transition-colors hover:bg-markup/8 aria-pressed:bg-markup/15 aria-pressed:font-semibold';
       button.append(name);
       if (entry.warnings && entry.warnings.lines.length > 0) {
         const tag = document.createElement('span');

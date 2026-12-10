@@ -46,7 +46,7 @@ describe('Markdown twins', () => {
       .filter((f) => f.endsWith('.md'))
       .map((f) => `/${f.replace(/\.md$/, '')}/`);
 
-  it.each(['/', ...pagesIn('guides'), ...pagesIn('legal')])(
+  it.each(['/', ...pagesIn('legal')])(
     'routes %s through the Worker so it can serve Markdown',
     (path) => {
       expect(runWorkerFirst()).toContain(path);
@@ -55,7 +55,6 @@ describe('Markdown twins', () => {
 
   it.each([
     ['/index.md', 'text/markdown'],
-    ...pagesIn('guides').map((p) => [`${p.slice(0, -1)}.md`, 'text/markdown']),
     ...pagesIn('legal').map((p) => [`${p.slice(0, -1)}.md`, 'text/markdown']),
     ['/llms.txt', 'text/plain'],
     ['/llms-full.txt', 'text/plain'],
@@ -71,7 +70,7 @@ describe('Markdown twins', () => {
     expect(markdownTwin('/api/event')).toBeNull();
     expect(markdownTwin('/_astro/x.js')).toBeNull();
     expect(markdownTwin('/a/b/')).toBeNull();
-    expect(markdownTwin('/de/')).toBeNull();
+    expect(markdownTwin('/bg/')).toBeNull();
   });
 });
 

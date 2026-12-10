@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Word to Markdown">
-  <rect width="32" height="32" rx="7" fill="#14213c" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="w2m">
+  <rect width="32" height="32" rx="6" fill="#1e232a" />
   <path
-    d="M16 7 V19 M10.5 14 l5.5 5.5 5.5-5.5 M9.5 24 h13"
+    d="M13 7.5 L11 24.5 M21 7.5 L19 24.5 M8 13 H25 M7 19 H24"
     fill="none"
-    stroke="#d0d820"
+    stroke="#5cd2bf"
     stroke-width="2.6"
     stroke-linecap="round"
-    stroke-linejoin="round"
   />
 </svg>

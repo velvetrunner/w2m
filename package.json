@@ -1,31 +1,13 @@
 {
-  "name": "word-to-markdown",
+  "name": "w2m",
   "version": "0.11.0",
-  "mcpName": "io.github.benbalter/word-to-markdown",
-  "description": "Convert Word (.docx) documents to Markdown via CLI, Node.js, or browser",
+  "private": true,
+  "description": "Word (.docx) to Markdown converter at w2m.ivan.place — a customized fork of word-to-markdown-js",
   "type": "module",
-  "keywords": [
-    "word",
-    "docx",
-    "markdown",
-    "convert",
-    "converter",
-    "mammoth",
-    "turndown",
-    "cli",
-    "docx-to-markdown",
-    "word-to-markdown",
-    "microsoft-word",
-    "md",
-    "gfm"
-  ],
-  "homepage": "https://word2md.com",
+  "homepage": "https://w2m.ivan.place",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/benbalter/word-to-markdown-js.git"
-  },
-  "bugs": {
-    "url": "https://github.com/benbalter/word-to-markdown-js/issues"
+    "url": "git+https://github.com/velvetrunner/w2m.git"
   },
   "engines": {
     "node": ">= 22.13"
@@ -34,6 +16,9 @@
     "@astrojs/check": "^0.9.11",
     "@astrojs/sitemap": "^3.7.4",
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
     "@jest/globals": "~30.5.2",
     "@nuasite/checks": "^0.72.0",
     "@playwright/test": "^1.64.1",
@@ -88,21 +73,15 @@
     "gen:fixtures": "npm run build:js && node scripts/build-fixtures.mjs",
     "gen:judge": "node scripts/judge-fixtures.mjs",
     "gen:i18n": "node scripts/translate-i18n.mjs",
-    "gen:icons": "node scripts/gen-pwa-icons.mjs",
     "gen:og": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-og.mjs",
-    "prepack": "rm -rf build && npm run build:js",
-    "pack:mcpb": "node scripts/pack-mcpb.mjs",
     "bench:scaling": "npm run build:js && node scripts/bench-scaling.mjs",
     "knip": "knip"
   },
-  "author": "Ben Balter <ben@balter.com>",
   "license": "Apache-2.0",
   "dependencies": {
     "@joplin/turndown": "^4.0.86",
     "@joplin/turndown-plugin-gfm": "^1.0.68",
     "@mixmark-io/domino": "^2.2.0",
-    "@modelcontextprotocol/sdk": "^1.32.1",
-    "commander": "^15.0.0",
     "github-slugger": "^2.0.0",
     "jszip": "^3.10.2",
     "mammoth": "^1.13.0",
@@ -110,30 +89,9 @@
     "prettier": "~3.10.0",
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
-    "unified": "^11.0.5",
-    "zod": "^4.6.7"
+    "unified": "^11.0.5"
   },
   "volta": {
     "node": "26.14.0"
-  },
-  "bin": {
-    "w2m": "build/cli.js",
-    "word-to-markdown": "build/cli.js"
-  },
-  "main": "build/main.js",
-  "types": "build/main.d.ts",
-  "exports": {
-    ".": {
-      "types": "./build/main.d.ts",
-      "default": "./build/main.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "build/**/*.js",
-    "build/**/*.js.map",
-    "build/**/*.d.ts",
-    "!build/cli.d.ts",
-    "!build/mcp.d.ts"
-  ]
+  }
 }

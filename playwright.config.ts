@@ -40,8 +40,8 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
 
-    /* The offline service worker would take over requests and bypass
-       page.route() mocks; pwa.spec.ts opts back in. */
+    /* A service worker would take over requests and bypass page.route()
+       mocks (this fork ships none). */
     serviceWorkers: 'block',
   },
 
@@ -54,7 +54,10 @@ export default defineConfig({
         // Use system Chrome instead of downloading Playwright's version.
         // Note: This requires Google Chrome to be installed on the system and available in the PATH.
         // If Chrome is not installed or not found, Playwright will fail to launch the browser and tests will not run.
-        channel: 'chrome',
+        // CHROMIUM_PATH runs an already-installed Chromium instead.
+        ...(process.env.CHROMIUM_PATH
+          ? { launchOptions: { executablePath: process.env.CHROMIUM_PATH } }
+          : { channel: 'chrome' }),
       },
     },
 

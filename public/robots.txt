@@ -4,4 +4,4 @@ Allow: /
 # https://contentsignals.org
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-Sitemap: https://word2md.com/sitemap-index.xml
+Sitemap: https://w2m.ivan.place/sitemap-index.xml

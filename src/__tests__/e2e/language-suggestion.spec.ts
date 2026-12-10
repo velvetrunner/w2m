@@ -30,32 +30,24 @@ test.describe('Language suggestion banner', () => {
       if (/Content Security Policy/i.test(msg.text()))
         violations.push(msg.text());
     });
-    await serveRootWithSuggestion(page, 'id');
+    await serveRootWithSuggestion(page, 'bg');
     await page.goto('/');
 
     const banner = page.locator('aside[aria-labelledby="lang-suggest-link"]');
     await expect(banner).toBeVisible();
-    await expect(banner).toHaveAttribute('lang', 'id');
+    await expect(banner).toHaveAttribute('lang', 'bg');
     const link = banner.getByRole('link', {
-      name: 'Juga tersedia dalam Bahasa Indonesia',
+      name: 'Страницата е достъпна и на български',
     });
-    await expect(link).toHaveAttribute('href', '/id/');
-    await expect(link).toHaveAttribute('hreflang', 'id');
+    await expect(link).toHaveAttribute('href', '/bg/');
+    await expect(link).toHaveAttribute('hreflang', 'bg');
     // The dismiss control is labelled in the suggested language too.
-    await expect(banner.getByRole('button', { name: 'Tutup' })).toBeVisible();
+    await expect(banner.getByRole('button', { name: 'Затвори' })).toBeVisible();
     expect(violations).toEqual([]);
   });
 
-  test('renders right-to-left for Arabic', async ({ page }) => {
-    await serveRootWithSuggestion(page, 'ar');
-    await page.goto('/');
-    const banner = page.locator('aside[aria-labelledby="lang-suggest-link"]');
-    await expect(banner).toHaveAttribute('dir', 'rtl');
-    await expect(banner.getByRole('link')).toHaveAttribute('href', '/ar/');
-  });
-
   test('dismissing it keeps it off', async ({ page, context }) => {
-    await serveRootWithSuggestion(page, 'vi');
+    await serveRootWithSuggestion(page, 'bg');
     await page.goto('/');
 
     const banner = page.locator('aside[aria-labelledby="lang-suggest-link"]');
@@ -74,14 +66,14 @@ test.describe('Language suggestion banner', () => {
     page,
     context,
   }) => {
-    await serveRootWithSuggestion(page, 'id');
+    await serveRootWithSuggestion(page, 'bg');
     await page.goto('/');
     await page
       .locator('aside[aria-labelledby="lang-suggest-link"]')
       .getByRole('link')
       .click();
 
-    await expect(page).toHaveURL('/id/');
+    await expect(page).toHaveURL('/bg/');
     expect(
       (await context.cookies()).find((c) => c.name === 'hint')?.value,
     ).toBe('off');

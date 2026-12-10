@@ -41,19 +41,15 @@ test.describe('Content-Security-Policy', () => {
     const csp = await page
       .locator('meta[http-equiv="content-security-policy"]')
       .getAttribute('content');
-    // Same origin plus Cloudflare Web Analytics (disclosed on /privacy/)
-    // and nothing else.
-    expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com;");
+    // Same origin and nothing else: this fork loads no analytics.
+    expect(csp).toContain("connect-src 'self';");
     expect(csp).toContain("object-src 'none'");
   });
 
-  // /ar/ is the right-to-left layout; an unknown path serves the 404 page,
-  // which has its own layout.
+  // An unknown path serves the 404 page, which has its own layout.
   for (const url of [
     '/',
-    '/de/',
-    '/ja/',
-    '/ar/',
+    '/bg/',
     '/privacy/',
     '/terms/',
     '/definitely-not-a-page/',
