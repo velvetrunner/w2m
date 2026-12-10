@@ -4,7 +4,12 @@
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, email **ivan@ivan.place**. Reports in Bulgarian or English are welcome.
+Instead, report them privately using one of the following:
+
+- [GitHub private vulnerability reporting](https://github.com/velvetrunner/w2m/security/advisories/new) (preferred), or
+- email **ivan@ivan.place**.
+
+Reports in Bulgarian or English are welcome.
 
 Please include as much of the following as you can, to help triage quickly:
 
