@@ -26,7 +26,7 @@ Neither identifies you or is shared with anyone.
 
 ## Source code
 
-w2m is based on the open-source [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js) project, so you can check exactly what the converter does.
+The complete source code of this site is public at [github.com/velvetrunner/w2m](https://github.com/velvetrunner/w2m), so you can check exactly what it does with your documents. It is based on the open-source [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js) project.
 
 ---
 
@@ -55,6 +55,6 @@ w2m is based on the open-source [word-to-markdown-js](https://github.com/benbalt
 
 ### Изходен код
 
-w2m е изграден върху проекта с отворен код [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js), така че можеш да провериш какво точно прави конверторът.
+Целият изходен код на сайта е публичен на [github.com/velvetrunner/w2m](https://github.com/velvetrunner/w2m), така че можеш да провериш какво точно прави с документите ти. Изграден е върху проекта с отворен код [word-to-markdown-js](https://github.com/benbalter/word-to-markdown-js).
 
 </div>

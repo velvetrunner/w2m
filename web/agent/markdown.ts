@@ -12,6 +12,7 @@ import { conversionOutputs } from '../components/home/conversion-outputs';
 
 const SITE_NAME = 'Word to Markdown (w2m)';
 const UPSTREAM_URL = 'https://github.com/benbalter/word-to-markdown-js';
+const SOURCE_URL = 'https://github.com/velvetrunner/w2m';
 
 export interface AgentPage {
   /** The HTML page's path, e.g. "/" or "/privacy/". */
@@ -122,7 +123,8 @@ ${links}
 
 ## Optional
 
-- [Source code](${UPSTREAM_URL}): w2m is based on the open-source word-to-markdown-js project by Ben Balter (Apache 2.0).
+- [Source code](${SOURCE_URL}): this site's complete source, public on GitHub.
+- [Upstream project](${UPSTREAM_URL}): w2m is based on the open-source word-to-markdown-js project by Ben Balter (Apache 2.0).
 `;
 }
 

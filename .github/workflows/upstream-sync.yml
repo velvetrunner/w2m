@@ -118,10 +118,17 @@ jobs:
           CONFLICTS: ${{ steps.merge.outputs.conflicts }}
         run: |
           title="Upstream merge needs a hand ($UPSTREAM_SHA)"
+          bt='`'
+          files=$(printf '%s\n' "$CONFLICTS" | sed "s/^/- $bt/; s/\$/$bt/")
+          body=$(printf 'Merging benbalter/word-to-markdown-js %smain%s (%s) conflicts in:\n\n%s\n\nMerge by hand as described in docs/FORK.md.' "$bt" "$bt" "$UPSTREAM_SHA" "$files")
+          # With Issues turned off, report in the run's summary and fail the run,
+          # so GitHub's failed-workflow email tells the owner.
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues)" != "true" ]; then
+            printf '## %s\n\n%s\n' "$title" "$body" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::$title. Conflicting files are listed in the run summary."
+            exit 1
+          fi
           existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=app/github-actions" --jq "[.[] | select(.title == \"$title\")] | length")
           if [ "$existing" = "0" ]; then
-            bt='`'
-            files=$(printf '%s\n' "$CONFLICTS" | sed "s/^/- $bt/; s/\$/$bt/")
-            body=$(printf 'Merging benbalter/word-to-markdown-js %smain%s (%s) conflicts in:\n\n%s\n\nMerge by hand as described in docs/FORK.md.' "$bt" "$bt" "$UPSTREAM_SHA" "$files")
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body"
           fi

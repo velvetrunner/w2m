@@ -98,11 +98,15 @@ const languageLinks = locales.map((l) => ({
 // the footer's language nav only).
 const otherLanguages = languageLinks.filter((lang) => !lang.current);
 
+// This site's own source code, public so anyone can check what it runs.
+const SOURCE_URL = 'https://github.com/velvetrunner/w2m';
+
 // Legal pages (Terms/Privacy) are English-only, so those links stay at the
 // root for every locale.
 const footerLinks = [
   { href: '/privacy/', label: t.footer.privacy },
   { href: '/terms/', label: t.footer.terms },
+  { href: SOURCE_URL, label: t.footer.source },
 ];
 
 // Credit for the upstream project, with its two placeholders turned into links.
