@@ -1,0 +1,23 @@
+---
+// Hero: the page's single <h1> (Layout keeps the brand out of one) and the
+// plain-language tagline. The <h1> hangs its Markdown marker ("#") in the
+// gutter, like every section heading below (see .md-heading in global.css);
+// the marker's caret blink on load is the page's one piece of motion.
+import { useTranslations } from '../../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<section class="pt-14 pb-2 sm:pt-24">
+  <h1
+    class="md-heading md-heading-hero font-display text-[clamp(3.75rem,13vw,8.5rem)] leading-[0.9] font-extrabold text-balance text-ink"
+    data-mark="#"
+  >
+    {t.heading}
+  </h1>
+  <p
+    class="mt-6 max-w-[38rem] text-xl leading-normal text-pretty text-graphite sm:text-[1.375rem]"
+  >
+    {t.tagline}
+  </p>
+</section>

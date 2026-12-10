@@ -1,0 +1,45 @@
+---
+// "What gets converted" reference table. The Markdown column is universal
+// syntax, so it stays literal (in conversion-outputs.ts, shared with the
+// Markdown twin of the home page) and pairs with t.conversionRows by index.
+import { useTranslations } from '../../i18n';
+import { conversionOutputs } from './conversion-outputs';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<section class="mt-24" aria-labelledby="conversion-heading">
+  <h2
+    id="conversion-heading"
+    class="md-heading font-display text-[2.75rem] leading-none font-bold text-ink"
+    data-mark="##"
+  >
+    {t.conversionHeading}
+  </h2>
+  <table class="mt-8 w-full max-w-[44rem] border-collapse text-start">
+    <thead>
+      <tr class="border-b-2 border-ink">
+        <th scope="col" class="py-2 pe-4 text-start text-[0.95rem] font-semibold text-graphite">
+          {t.conversionColElement}
+        </th>
+        <th scope="col" class="py-2 text-start text-[0.95rem] font-semibold text-graphite">
+          {t.conversionColOutput}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        t.conversionRows.map((row, i) => (
+          <tr class="border-b border-rule">
+            <td class="py-2.5 pe-4 text-ink">{row}</td>
+            <td class="py-2.5">
+              <code dir="ltr" class="font-mono text-[0.9rem] text-markup">
+                {conversionOutputs[i]}
+              </code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</section>

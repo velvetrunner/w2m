@@ -1,0 +1,28 @@
+---
+// Not-found page. Served for unknown paths by Cloudflare (`not_found_handling`
+// in wrangler.jsonc) and `astro preview`. English-only, like the legal pages;
+// the footer's language nav gets Bulgarian visitors home. Marked noindex, and
+// the sitemap integration skips 404 routes on its own.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found | w2m"
+  description="The page you were looking for doesn't exist. Head back to the Word to Markdown converter."
+  noindex
+>
+  <section class="pt-14 sm:pt-24">
+    <h1
+      class="md-heading font-display text-[clamp(3rem,9vw,5.5rem)] leading-[0.95] font-extrabold text-ink"
+    data-mark="#"
+  >
+    Page not found
+    </h1>
+    <p class="mt-5 max-w-[38rem] text-xl text-graphite">
+      There is no page at this address. Страницата не е намерена.
+    </p>
+    <a href="/" class="btn btn-accent mt-8 no-underline">
+      Convert a Word document
+    </a>
+  </section>
+</Layout>

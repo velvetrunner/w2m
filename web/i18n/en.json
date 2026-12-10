@@ -1,0 +1,148 @@
+{
+  "heading": "Word to Markdown",
+  "tagline": "Drop in a Word (.docx) file and get clean Markdown back. The conversion runs in your browser, so the file never leaves your device.",
+  "dropzoneTitle": "Drop your .docx here",
+  "dropzoneTitleTouch": "Choose a .docx file",
+  "dropzoneBrowsePrefix": "or ",
+  "dropzoneBrowseLink": "choose a file",
+  "dropzoneNote": "Up to 20 MB. Converted on this device, never uploaded.",
+  "googleDocHint": "From Google Docs? Use File → Download → Microsoft Word (.docx).",
+  "convertSectionAria": "Convert a document",
+  "convertedLabel": "Converted",
+  "copyButton": "Copy Markdown",
+  "copyConfluenceButton": "Copy wiki markup",
+  "copiedButton": "Copied!",
+  "downloadButton": "Download .md",
+  "downloadTxtButton": "Download .txt",
+  "downloadedButton": "Downloaded",
+  "downloadZipButton": "Download .zip",
+  "downloadAllButton": "Download all (.zip)",
+  "downloadedZipButton": "Downloaded",
+  "convertAnother": "Convert another file",
+  "imagesNote": "Images are embedded inline in this Markdown. The .zip has them as separate files.",
+  "confluenceToggle": "Confluence wiki markup",
+  "confluenceHint": "In Confluence, paste it with Insert → Markup → Confluence wiki.",
+  "confluenceImagesNote": "Images are linked by file name: attach the files from the .zip to the Confluence page.",
+  "warnings": {
+    "encrypted": "This document appears to be encrypted, so some content may be missing.",
+    "sensitivity": "This document has a sensitivity label ({label}). Make sure you're allowed to convert and share it.",
+    "confidentiality": "This document is marked confidential ({label}). Make sure you're allowed to convert it.",
+    "protected": "This document has editing restrictions, so some content may not convert properly.",
+    "contentLoss": "Some content couldn't be converted and was left out, such as equations or unsupported objects.",
+    "contentLossItems": "Some content couldn't be converted and was left out: {items}.",
+    "contentKinds": {
+      "equations": "equations",
+      "images": "images",
+      "symbols": "special symbols",
+      "objects": "embedded objects",
+      "comments": "comments",
+      "headersFooters": "headers and footers",
+      "textBoxes": "text boxes",
+      "other": "other elements"
+    },
+    "technical": "Technical details"
+  },
+  "panelMarkdown": "Markdown",
+  "panelConfluence": "Confluence wiki",
+  "panelPreview": "Preview",
+  "stepsHeading": "How it works",
+  "steps": [
+    {
+      "t": "Add a file",
+      "d": "Drag a .docx onto the page, choose one, or paste copied text from Word or Google Docs."
+    },
+    {
+      "t": "Convert",
+      "d": "Your browser converts it on the spot. Nothing is sent to a server."
+    },
+    {
+      "t": "Copy or save",
+      "d": "Copy the Markdown, download a .md file, or get a .zip with the images as files."
+    }
+  ],
+  "conversionHeading": "What gets converted",
+  "conversionColElement": "Word element",
+  "conversionColOutput": "Markdown output",
+  "conversionRows": [
+    "Headings",
+    "Bold & italic",
+    "Ordered & nested lists",
+    "Tables",
+    "Links",
+    "Code",
+    "Images",
+    "Strikethrough",
+    "Superscript & subscript",
+    "Footnotes"
+  ],
+  "faqHeading": "Frequently asked questions",
+  "faqs": [
+    {
+      "q": "How do I convert a Word document to Markdown?",
+      "a": "Drag a .docx file onto the page, or choose one. The Markdown appears right away: copy it or download it as a .md file."
+    },
+    {
+      "q": "Are my documents uploaded to a server?",
+      "a": "No. The conversion runs entirely in your browser. Your files never leave your device and are not uploaded, stored, or logged."
+    },
+    {
+      "q": "Is it free?",
+      "a": "Yes. There is no sign-up, no ads, and no limit on how many documents you convert."
+    },
+    {
+      "q": "How do I convert a Google Doc?",
+      "a": "In Google Docs, choose File → Download → Microsoft Word (.docx), then drop that file here. You can also copy text from the Google Doc and paste it onto this page."
+    },
+    {
+      "q": "Can I convert an older .doc file?",
+      "a": "Only modern .docx files are supported. Open the .doc file in Word, choose File → Save As → Word Document (.docx), then drop the new file here."
+    },
+    {
+      "q": "What formatting is kept?",
+      "a": "Headings, bold, italic and strikethrough text, superscript and subscript, ordered and nested lists, tables, links, code, footnotes, and images become clean, GitHub-flavored Markdown."
+    },
+    {
+      "q": "Can I convert several files at once?",
+      "a": "Yes. Drop or choose several .docx files together. They convert one after another, and you can download them all as one .zip."
+    },
+    {
+      "q": "Is this useful for ChatGPT, Claude, or other AI tools?",
+      "a": "Yes. Markdown gives AI tools well-structured text, with headings, lists, and tables, without the noise of the .docx format."
+    }
+  ],
+  "footer": {
+    "credit": "Built on {project} by {author}, under the Apache 2.0 license.",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "languagesLabel": "Language",
+    "linksLabel": "Site links"
+  },
+  "homeAria": "w2m, Word to Markdown: home",
+  "metaTitle": "Word to Markdown: convert .docx to .md in your browser",
+  "metaDescription": "Convert Word (.docx) and Google Docs to clean, GitHub-flavored Markdown. The conversion runs in your browser; nothing is uploaded.",
+  "schemaDescription": "Converts Word (.docx) and Google Docs to clean, GitHub-flavored Markdown entirely in the browser.",
+  "schemaFeatureList": [
+    "Convert Word (.docx) to Markdown",
+    "Convert Google Docs to Markdown",
+    "GitHub-flavored Markdown output",
+    "Runs in the browser: nothing is uploaded",
+    "Extract images to files"
+  ],
+  "errorGeneric": "An unexpected error occurred while converting the document. Please try again.",
+  "docFileError": "This tool reads modern .docx files, not older .doc files. In Word, open your document and choose File → Save As → Word Document (.docx), then drop the .docx here.",
+  "documentTooLargeError": "This document is too large to convert: it unpacks to more than 200 MB. If it's a real document, try splitting it into smaller ones.",
+  "fileTooLargeError": "This file is too large to convert in your browser. Please try a .docx smaller than 20 MB.",
+  "invalidFileError": "This file couldn't be read as a Word document. It may be damaged or not a .docx file. Try opening it in Word and saving it again as .docx.",
+  "notWordFileError": "This isn't a Word document, so it can't be converted. Choose a .docx file instead.",
+  "protectedFileError": "This document is password-protected or is an older .doc file. In Word, remove the password or save it as a .docx, then try again.",
+  "copyFailed": "Couldn't copy automatically. Select the Markdown and copy it with Ctrl+C (⌘C on a Mac).",
+  "batchProgress": "Converting {current} of {total}…",
+  "batchListLabel": "Converted files",
+  "batchHasWarnings": "Warnings",
+  "batchSomeFailed": "Some files couldn't be converted. The list says why.",
+  "tooManyFiles": "Only the first {max} files were converted. Add the rest in another batch.",
+  "conversionAnnouncement": "Conversion complete. Your Markdown is ready.",
+  "convertingStatus": "Converting…",
+  "dismiss": "Dismiss",
+  "suggestLanguage": "Also available in English"
+}

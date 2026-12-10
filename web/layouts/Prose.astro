@@ -1,0 +1,26 @@
+---
+// Layout for the Markdown pages of the `legal` collection (/privacy/,
+// /terms/). Wraps the shared base Layout and renders an entry inside a
+// Tailwind Typography `prose` container so the raw <h1>/<h2>/<p>/<ul> get
+// styled (and themed for dark mode by the tokens in global.css).
+import { getEntry, render } from 'astro:content';
+import Layout from './Layout.astro';
+
+interface Props {
+  collection: 'legal';
+  /** Entry id in the collection (its filename without .md). */
+  id: string;
+}
+
+const { collection, id } = Astro.props;
+const entry = await getEntry(collection, id);
+if (!entry) throw new Error(`No ${collection} page "${id}"`);
+const { Content } = await render(entry);
+const { title, description } = entry.data;
+---
+
+<Layout title={title} description={description} markdownPath={`/${id}.md`}>
+  <article class="prose max-w-[44rem] pt-12 sm:pt-16">
+    <Content />
+  </article>
+</Layout>

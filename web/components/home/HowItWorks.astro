@@ -1,0 +1,35 @@
+---
+// "How it works": a real sequence, so it's an ordered list, and its markers
+// are written the way Markdown writes one ("1.", "2.", "3.").
+import { useTranslations } from '../../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<section class="mt-24" aria-labelledby="how-heading">
+  <h2
+    id="how-heading"
+    class="md-heading font-display text-[2.75rem] leading-none font-bold text-ink"
+    data-mark="##"
+  >
+    {t.stepsHeading}
+  </h2>
+  {/* role="list" keeps Safari announcing it as a list once Tailwind removes
+       the markers. The visible "1." is hidden from screen readers, which
+       already count list items. */}
+  <ol role="list" class="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-10">
+    {
+      t.steps.map((step, i) => (
+        <li>
+          <p class="flex items-baseline gap-2.5">
+            <span class="font-mono text-[0.95rem] font-medium text-markup" aria-hidden="true">
+              {i + 1}.
+            </span>
+            <span class="text-lg font-bold text-ink">{step.t}</span>
+          </p>
+          <p class="mt-1.5 leading-relaxed text-graphite">{step.d}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

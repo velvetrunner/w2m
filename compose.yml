@@ -1,0 +1,8 @@
+services:
+  w2m:
+    image: nginx:alpine
+    ports:
+      - '3000:80' # or any preferred port
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+    restart: unless-stopped

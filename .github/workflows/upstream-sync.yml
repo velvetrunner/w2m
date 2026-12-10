@@ -1,0 +1,125 @@
+name: Upstream sync
+
+# Weekly check for new commits in benbalter/word-to-markdown-js. A clean merge
+# is checked here (`npm run check`) and becomes a pull request from the
+# `upstream-sync` branch, with the result in its description: a pull request
+# opened with the job token doesn't start the CI workflow. A conflicting merge
+# becomes an issue listing the files, to merge by hand (see docs/FORK.md).
+# Needs "Allow GitHub Actions to create and approve pull requests" under
+# Settings → Actions → General.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      UPSTREAM: https://github.com/benbalter/word-to-markdown-js.git
+      BRANCH: upstream-sync
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # The job pushes the sync branch with the job token.
+          persist-credentials: true
+
+      - name: Merge upstream/main into a sync branch
+        id: merge
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add upstream "$UPSTREAM"
+          git fetch --no-tags upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream."
+            echo "result=current" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "upstream=$(git rev-parse --short upstream/main)" >> "$GITHUB_OUTPUT"
+          git switch -C "$BRANCH"
+          if ! git merge --no-edit upstream/main; then
+            # Files this fork deleted stay deleted, even when upstream edits
+            # them (a "deleted by us" conflict, DU in git status).
+            git status --porcelain | awk '$1 == "DU" { print $2 }' | xargs -r git rm --quiet
+            if [ -z "$(git diff --name-only --diff-filter=U)" ]; then
+              git commit --no-edit
+            fi
+          fi
+          if [ -z "$(git diff --name-only --diff-filter=U)" ]; then
+            echo "result=clean" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo 'conflicts<<EOF'
+              git diff --name-only --diff-filter=U
+              echo 'EOF'
+            } >> "$GITHUB_OUTPUT"
+            git merge --abort
+            echo "result=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.merge.outputs.result == 'clean'
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+
+      - name: Check the merged tree
+        id: check
+        if: steps.merge.outputs.result == 'clean'
+        continue-on-error: true
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+
+      - name: Open or update the pull request
+        if: steps.merge.outputs.result == 'clean'
+        env:
+          UPSTREAM_SHA: ${{ steps.merge.outputs.upstream }}
+          BASE: ${{ github.event.repository.default_branch }}
+          CHECK: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # npm install may have updated the lockfile for upstream's new
+          # dependency versions; ship it with the merge.
+          if ! git diff --quiet package-lock.json; then
+            git commit -m "Update package-lock.json after upstream merge" package-lock.json
+          fi
+          git push --force origin "$BRANCH"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$BRANCH&state=open" --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/pulls" \
+              -f title="Merge upstream word-to-markdown-js ($UPSTREAM_SHA)" \
+              -f head="$BRANCH" -f base="$BASE" \
+              -f body="Merges the latest benbalter/word-to-markdown-js \`main\` ($UPSTREAM_SHA). The merge had no conflicts. \`npm run check\` on the merged tree: **$CHECK** ($RUN_URL). See docs/FORK.md for what to look at before merging (new string keys need a Bulgarian translation)."
+          else
+            echo "A sync pull request is already open; its branch was updated. npm run check: $CHECK"
+          fi
+
+      - name: Report a conflicting merge
+        if: steps.merge.outputs.result == 'conflict'
+        env:
+          UPSTREAM_SHA: ${{ steps.merge.outputs.upstream }}
+          CONFLICTS: ${{ steps.merge.outputs.conflicts }}
+        run: |
+          title="Upstream merge needs a hand ($UPSTREAM_SHA)"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=app/github-actions" --jq "[.[] | select(.title == \"$title\")] | length")
+          if [ "$existing" = "0" ]; then
+            body=$(printf 'Merging benbalter/word-to-markdown-js `main` (%s) conflicts in:\n\n%s\n\nMerge by hand as described in docs/FORK.md.' "$UPSTREAM_SHA" "$(printf '%s\n' "$CONFLICTS" | sed 's/^/- `/; s/$/`/')")
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body"
+          fi

@@ -1,0 +1,41 @@
+---
+// FAQ. The same t.faqs array also feeds the FAQPage JSON-LD emitted from
+// Home.astro, so visible questions and structured data stay in lockstep.
+import { useTranslations } from '../../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<section class="mt-24" aria-labelledby="faq-heading">
+  <h2
+    id="faq-heading"
+    class="md-heading font-display text-[2.75rem] leading-none font-bold text-ink"
+    data-mark="##"
+  >
+    {t.faqHeading}
+  </h2>
+  <div class="mt-8 max-w-[44rem] border-t border-rule">
+    {
+      t.faqs.map((faq) => (
+        <details class="group border-b border-rule">
+          <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            {faq.q}
+            <span
+              class="font-mono text-xl leading-none font-normal text-markup group-open:hidden"
+              aria-hidden="true"
+            >
+              +
+            </span>
+            <span
+              class="hidden font-mono text-xl leading-none font-normal text-markup group-open:inline"
+              aria-hidden="true"
+            >
+              −
+            </span>
+          </summary>
+          <p class="max-w-[60ch] pb-5 leading-relaxed text-graphite">{faq.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

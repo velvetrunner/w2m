@@ -1,0 +1,90 @@
+name: CI
+permissions:
+  contents: read
+
+# Run on pushes to main (post-merge) and on every PR — including forks, which
+# `push` alone would skip. Scoping `push` to main avoids double runs on branches
+# that also have an open PR.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel superseded runs on the same ref so rapid pushes don't stack up.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+      - run: npm ci
+      # Critical advisories gate the build — those warrant blocking. High and
+      # below stay advisory: Renovate handles remediation, and transitive,
+      # unfixable advisories shouldn't block unrelated PRs (visible red, no gate).
+      - name: Audit dependencies (critical, blocking)
+        run: npm audit --audit-level=critical
+      - name: Audit dependencies (high, advisory)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      # Static checks first: they're fast and need no build, so a lint or knip
+      # failure shows up in a minute, not after the full build and test run.
+      # (They stay in this job because `build` is the required status check.)
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run knip
+      # Builds build/ (the type-checked library) and dist/ (handed to e2e below).
+      - run: npm run build
+      - run: npm run test
+      # Bundle the Worker the way Cloudflare's deploy does, so a bundling error
+      # fails here instead of on deploy. Wrangler is a pinned devDependency, so
+      # the lockfile (and npm audit) covers it.
+      - name: Check Worker bundle
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+      # Hand the built site to the e2e job so it doesn't rebuild it.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - run: npm run test:e2e
+      # Preserve the Playwright HTML report and traces so failed e2e runs are
+      # debuggable from the Actions run instead of only reproducible locally.
+      - name: Upload Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
