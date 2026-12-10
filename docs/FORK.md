@@ -6,7 +6,7 @@ The site is a static Astro build served by a small Cloudflare Worker (`worker/in
 
 One-time setup, in the Cloudflare dashboard of the account that holds the `ivan.place` zone:
 
-1. **Workers & Pages → Create → Import a repository.** Authorize GitHub for `velvetrunner/w2m` (the Cloudflare GitHub app needs access to this private repo).
+1. **Workers & Pages → Create → Import a repository.** Authorize GitHub for `velvetrunner/w2m` (the Cloudflare GitHub app needs access to this repo).
 2. Build settings:
    - **Build command:** `npm run build && npm test`
    - **Deploy command:** `npx wrangler deploy` (the default)
@@ -31,7 +31,7 @@ curl -s -H 'Accept: text/markdown' https://w2m.ivan.place/ | head -1          # 
 The **Upstream sync** workflow (`.github/workflows/upstream-sync.yml`) runs every Monday, and on demand from the Actions tab:
 
 - If upstream has new commits that merge without conflicts, it runs `npm run check` on the merged tree and opens (or updates) a pull request from the `upstream-sync` branch, with the result in the description. A pull request opened by a workflow doesn't start the CI workflow itself, so to run the e2e tests too, check out the branch and run `npm run test:e2e`, or push any commit to it.
-- If the merge conflicts, it opens an issue listing the conflicting files. Then merge by hand (below).
+- If the merge conflicts, it opens an issue listing the conflicting files. With Issues turned off (as now), the run fails instead and lists them in its summary; GitHub emails you about the failed run. Then merge by hand (below).
 
 For pull requests from Actions to work, enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** once.
 

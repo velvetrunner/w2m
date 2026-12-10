@@ -114,6 +114,7 @@
     "credit": "Създадено върху {project} на {author}, под лиценз Apache 2.0.",
     "terms": "Условия",
     "privacy": "Поверителност",
+    "source": "Изходен код",
     "languagesLabel": "Език",
     "linksLabel": "Връзки в сайта"
   },

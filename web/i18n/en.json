@@ -114,6 +114,7 @@
     "credit": "Built on {project} by {author}, under the Apache 2.0 license.",
     "terms": "Terms",
     "privacy": "Privacy",
+    "source": "Source code",
     "languagesLabel": "Language",
     "linksLabel": "Site links"
   },

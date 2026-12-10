@@ -1207,6 +1207,10 @@ test.describe('Word to Markdown Web Interface', () => {
         'footer a[href="https://github.com/benbalter/word-to-markdown-js"]',
       ),
     ).toBeVisible();
+    // So is this site's own source.
+    await expect(
+      page.locator('footer a[href="https://github.com/velvetrunner/w2m"]'),
+    ).toBeVisible();
     await expect(page.locator('a[href="/terms/"]')).toBeVisible();
     await expect(page.locator('a[href="/privacy/"]')).toBeVisible();
   });

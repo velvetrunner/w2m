@@ -138,6 +138,8 @@ export interface UIStrings {
     credit: string;
     terms: string;
     privacy: string;
+    /** Link text for this site's own source code on GitHub. */
+    source: string;
     /** Accessible name for the footer's language-switcher <nav>. */
     languagesLabel: string;
     /** Accessible name for the footer's site-links <nav>. */
