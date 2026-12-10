@@ -20,6 +20,11 @@ jobs:
     name: Secret Scanning
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      # gitleaks-action lists the PR's commits (GET /pulls/{n}/commits), which
+      # a private repository's token can't do without this.
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
         with:
