@@ -57,6 +57,15 @@ jobs:
             # Files this fork deleted stay deleted, even when upstream edits
             # them (a "deleted by us" conflict, DU in git status).
             git status --porcelain | awk '$1 == "DU" { print $2 }' | xargs -r git rm --quiet
+            # The lockfile conflicts almost every week (upstream's lock file
+            # maintenance against the fork's own overrides). Keep the fork's;
+            # the check step's npm install brings it in line with the merged
+            # package.json, and that change ships with the merge.
+            if git diff --name-only --diff-filter=U | grep -qx package-lock.json; then
+              git checkout --ours -- package-lock.json
+              git add package-lock.json
+              echo "lockfile=regenerated" >> "$GITHUB_OUTPUT"
+            fi
             if [ -z "$(git diff --name-only --diff-filter=U)" ]; then
               git commit --no-edit
             fi
@@ -93,6 +102,7 @@ jobs:
           UPSTREAM_SHA: ${{ steps.merge.outputs.upstream }}
           BASE: ${{ github.event.repository.default_branch }}
           CHECK: ${{ steps.check.outcome }}
+          LOCKFILE: ${{ steps.merge.outputs.lockfile }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           # npm install may have updated the lockfile for upstream's new
@@ -101,12 +111,18 @@ jobs:
             git commit -m "Update package-lock.json after upstream merge" package-lock.json
           fi
           git push --force origin "$BRANCH"
+          if [ "$LOCKFILE" = "regenerated" ]; then
+            bt='`'
+            conflicts="Its only conflict, in ${bt}package-lock.json${bt}, was resolved by keeping this fork's lockfile and running ${bt}npm install${bt}."
+          else
+            conflicts='The merge had no conflicts.'
+          fi
           open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$BRANCH&state=open" --jq 'length')
           if [ "$open" = "0" ]; then
             gh api "repos/$GITHUB_REPOSITORY/pulls" \
               -f title="Merge upstream word-to-markdown-js ($UPSTREAM_SHA)" \
               -f head="$BRANCH" -f base="$BASE" \
-              -f body="Merges the latest benbalter/word-to-markdown-js \`main\` ($UPSTREAM_SHA). The merge had no conflicts. \`npm run check\` on the merged tree: **$CHECK** ($RUN_URL). See docs/FORK.md for what to look at before merging (new string keys need a Bulgarian translation)."
+              -f body="Merges the latest benbalter/word-to-markdown-js \`main\` ($UPSTREAM_SHA). $conflicts \`npm run check\` on the merged tree: **$CHECK** ($RUN_URL). See docs/FORK.md for what to look at before merging (new string keys need a Bulgarian translation)."
           else
             echo "A sync pull request is already open; its branch was updated. npm run check: $CHECK"
           fi

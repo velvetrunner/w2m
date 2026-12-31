@@ -30,8 +30,8 @@
     "astro": "^7.4.1",
     "docx": "^9.13.0",
     "eslint": "^10.13.0",
-    "eslint-config-prettier": "~10.1",
-    "eslint-plugin-jest": "~29.17.0",
+    "eslint-config-prettier": "~10.2.0",
+    "eslint-plugin-jest": "~29.18.0",
     "globals": "^17.13.0",
     "jest": "~30.5.2",
     "knip": "^6.42.1",
@@ -54,8 +54,10 @@
       "katex": "^0.18.2"
     },
     "css-what": "^8.1.0",
-    "glob": "^14.0.6",
-    "minimatch": "^11.0.8"
+    "glob": "^15.0.14",
+    "minimatch": "^11.0.8",
+    "ws": "^8.23.4",
+    "domutils": "^4.1.0"
   },
   "scripts": {
     "fix": "eslint --fix . && prettier --write .",
@@ -96,6 +98,6 @@
     "unified": "^11.0.5"
   },
   "volta": {
-    "node": "26.14.0"
+    "node": "26.15.1"
   }
 }
